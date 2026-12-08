@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 506 494" width="506" height="494" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<g transform="translate(0 0)">
+<rect x="0.75" y="0.75" width="234.5" height="468.5" rx="24" fill="#1b2330"/>
+<clipPath id="scr140557068150816"><rect x="7" y="7" width="222" height="456" rx="18"/></clipPath>
+<g clip-path="url(#scr140557068150816)">
+<rect x="7" y="7" width="222" height="456" fill="#ffffff"/>
+<rect x="7" y="7" width="222" height="18" fill="#14506b"/>
+<text x="21" y="20" font-size="9" font-weight="600" fill="#ffffff">9:41</text>
+<rect x="201" y="13" width="15" height="7" rx="1.5" fill="none" stroke="#ffffff" stroke-width="1"/>
+<rect x="7" y="25" width="222" height="34" fill="#14506b"/>
+<text x="21" y="47" font-size="13.5" font-weight="600" fill="#ffffff">Regisztráció</text>
+<text x="19.0" y="82.5" font-size="11.5" fill="#1b2330" text-anchor="start" font-weight="400">Név</text>
+<rect x="19" y="88.525" width="198" height="26" rx="3" fill="#ffffff" stroke="#8c97a6" stroke-width="1"/>
+<text x="26.0" y="105.5" font-size="11.5" fill="#5d6878" text-anchor="start" font-weight="400" font-style="italic"></text>
+<text x="19.0" y="134.0" font-size="11.5" fill="#1b2330" text-anchor="start" font-weight="400">E-mail</text>
+<rect x="19" y="140.05" width="198" height="26" rx="3" fill="#ffffff" stroke="#8c97a6" stroke-width="1"/>
+<text x="26.0" y="157.1" font-size="11.5" fill="#5d6878" text-anchor="start" font-weight="400" font-style="italic"></text>
+<text x="19.0" y="185.6" font-size="11.5" fill="#1b2330" text-anchor="start" font-weight="400">Jelszó</text>
+<rect x="19" y="191.57500000000002" width="198" height="26" rx="3" fill="#ffffff" stroke="#8c97a6" stroke-width="1"/>
+<text x="26.0" y="208.6" font-size="11.5" fill="#5d6878" text-anchor="start" font-weight="400" font-style="italic"></text>
+<text x="19.0" y="237.1" font-size="11.5" fill="#1b2330" text-anchor="start" font-weight="400">Jelszó még egyszer</text>
+<rect x="19" y="243.10000000000002" width="198" height="26" rx="3" fill="#ffffff" stroke="#8c97a6" stroke-width="1"/>
+<text x="26.0" y="260.1" font-size="11.5" fill="#5d6878" text-anchor="start" font-weight="400" font-style="italic"></text>
+<text x="19.0" y="288.6" font-size="11.5" fill="#1b2330" text-anchor="start" font-weight="400">Születési dátum</text>
+<rect x="19" y="294.625" width="108.5" height="28" rx="3" fill="#ffffff" stroke="#8c97a6" stroke-width="1"/>
+<text x="26.0" y="312.6" font-size="11.5" fill="#5d6878" text-anchor="start" font-weight="400" font-style="italic">2007. 05. 14.</text>
+<path d="M108.5 305.625 l5 6 l5 -6" fill="none" stroke="#5d6878" stroke-width="1.5"/>
+<text x="19.0" y="342.1" font-size="11.5" fill="#1b2330" text-anchor="start" font-weight="400">Bemutatkozás</text>
+<rect x="19" y="348.15" width="198" height="80" rx="3" fill="#ffffff" stroke="#8c97a6" stroke-width="1"/>
+<text x="26.0" y="366.1" font-size="11.5" fill="#5d6878" text-anchor="start" font-weight="400" font-style="italic">Írj magadról néhány mondatot!</text>
+</g>
+</g>
+<g transform="translate(270 0)">
+<rect x="0.75" y="0.75" width="234.5" height="468.5" rx="24" fill="#1b2330"/>
+<clipPath id="scr140557065230608"><rect x="7" y="7" width="222" height="456" rx="18"/></clipPath>
+<g clip-path="url(#scr140557065230608)">
+<rect x="7" y="7" width="222" height="456" fill="#ffffff"/>
+<rect x="7" y="7" width="222" height="18" fill="#14506b"/>
+<text x="21" y="20" font-size="9" font-weight="600" fill="#ffffff">9:41</text>
+<rect x="201" y="13" width="15" height="7" rx="1.5" fill="none" stroke="#ffffff" stroke-width="1"/>
+<rect x="7" y="25" width="222" height="34" fill="#14506b"/>
+<text x="21" y="47" font-size="13.5" font-weight="600" fill="#ffffff">Regisztráció</text>
+<text x="19.0" y="82.5" font-size="11.5" fill="#1b2330" text-anchor="start" font-weight="400">Születési dátum</text>
+<rect x="19" y="88.525" width="108.5" height="28" rx="3" fill="#ffffff" stroke="#8c97a6" stroke-width="1"/>
+<text x="26.0" y="106.5" font-size="11.5" fill="#5d6878" text-anchor="start" font-weight="400" font-style="italic">2007. 05. 14.</text>
+<path d="M108.5 99.525 l5 6 l5 -6" fill="none" stroke="#5d6878" stroke-width="1.5"/>
+<text x="19.0" y="136.0" font-size="11.5" fill="#1b2330" text-anchor="start" font-weight="400">Bemutatkozás</text>
+<rect x="19" y="142.05" width="198" height="80" rx="3" fill="#ffffff" stroke="#8c97a6" stroke-width="1"/>
+<text x="26.0" y="160.1" font-size="11.5" fill="#5d6878" text-anchor="start" font-weight="400" font-style="italic">Írj magadról néhány mondatot!</text>
+<text x="19.0" y="246.1" font-size="12.5" fill="#1b2330" text-anchor="start" font-weight="400">Elfogadom a feltételeket</text>
+<rect x="181" y="233.05" width="36" height="18" rx="9" fill="#14506b"/>
+<circle cx="208" cy="242.05" r="7" fill="#ffffff"/>
+<rect x="19" y="262.05" width="198" height="32" rx="6" fill="#14506b"/>
+<text x="118.0" y="282.6" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="500">Regisztráció</text>
+</g>
+<text x="118.0" y="487" font-size="11.5" fill="#14506b" text-anchor="middle" font-style="italic">lejjebb görgetve</text>
+</g>
+</svg>

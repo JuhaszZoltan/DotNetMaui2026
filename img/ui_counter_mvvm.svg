@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 470" width="236" height="470" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<g transform="translate(0 0)">
+<rect x="0.75" y="0.75" width="234.5" height="468.5" rx="24" fill="#1b2330"/>
+<clipPath id="scr140557069249104"><rect x="7" y="7" width="222" height="456" rx="18"/></clipPath>
+<g clip-path="url(#scr140557069249104)">
+<rect x="7" y="7" width="222" height="456" fill="#ffffff"/>
+<rect x="7" y="7" width="222" height="18" fill="#14506b"/>
+<text x="21" y="20" font-size="9" font-weight="600" fill="#ffffff">9:41</text>
+<rect x="201" y="13" width="15" height="7" rx="1.5" fill="none" stroke="#ffffff" stroke-width="1"/>
+<rect x="7" y="25" width="222" height="34" fill="#14506b"/>
+<text x="21" y="47" font-size="13.5" font-weight="600" fill="#ffffff">Számláló</text>
+<rect x="19" y="99" width="198" height="76.0" rx="3" fill="#e6f0f4" stroke="#14506b" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="118.0" y="151.4" font-size="40" fill="#14506b" text-anchor="middle" font-weight="400" font-style="italic">21</text>
+<rect x="19" y="195.0" width="198" height="32" rx="6" fill="#14506b"/>
+<text x="118.0" y="215.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="500">+1</text>
+<rect x="19" y="235.0" width="198" height="32" rx="6" fill="#14506b"/>
+<text x="118.0" y="255.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="500">+10</text>
+<rect x="19" y="275.0" width="198" height="32" rx="6" fill="#14506b"/>
+<text x="118.0" y="295.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="500">Nullázás</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 470" width="236" height="470" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<g transform="translate(0 0)">
+<rect x="0.75" y="0.75" width="234.5" height="468.5" rx="24" fill="#1b2330"/>
+<clipPath id="scr140557069249104"><rect x="7" y="7" width="222" height="456" rx="18"/></clipPath>
+<g clip-path="url(#scr140557069249104)">
+<rect x="7" y="7" width="222" height="456" fill="#ffffff"/>
+<rect x="7" y="7" width="222" height="18" fill="#14506b"/>
+<text x="21" y="20" font-size="9" font-weight="600" fill="#ffffff">9:41</text>
+<rect x="201" y="13" width="15" height="7" rx="1.5" fill="none" stroke="#ffffff" stroke-width="1"/>
+<rect x="7" y="25" width="222" height="34" fill="#14506b"/>
+<text x="21" y="47" font-size="13.5" font-weight="600" fill="#ffffff">Útiköltség</text>
+<rect x="19" y="71" width="198" height="23.8" rx="3" fill="#e6f0f4" stroke="#14506b" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="26.0" y="87.4" font-size="12.5" fill="#14506b" text-anchor="start" font-weight="400" font-style="italic">Távolság: 220 km</text>
+<path d="M25 113.75 H211" stroke="#8c97a6" stroke-width="3" stroke-linecap="round"/>
+<path d="M25 113.75 H65.9" stroke="#14506b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="65.9" cy="113.75" r="7" fill="#14506b"/>
+<rect x="19" y="132.75" width="198" height="23.8" rx="3" fill="#e6f0f4" stroke="#14506b" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="26.0" y="149.1" font-size="12.5" fill="#14506b" text-anchor="start" font-weight="400" font-style="italic">Fogyasztás: 6.5 l/100 km</text>
+<path d="M25 175.5 H211" stroke="#8c97a6" stroke-width="3" stroke-linecap="round"/>
+<path d="M25 175.5 H80.8" stroke="#14506b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="80.8" cy="175.5" r="7" fill="#14506b"/>
+<rect x="19" y="194.5" width="198" height="23.8" rx="3" fill="#e6f0f4" stroke="#14506b" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="26.0" y="210.9" font-size="12.5" fill="#14506b" text-anchor="start" font-weight="400" font-style="italic">Benzinár: 600 Ft/l</text>
+<path d="M25 237.25 H211" stroke="#8c97a6" stroke-width="3" stroke-linecap="round"/>
+<path d="M25 237.25 H99.4" stroke="#14506b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="99.4" cy="237.25" r="7" fill="#14506b"/>
+<rect x="19" y="270.25" width="198" height="36.1" rx="3" fill="#e6f0f4" stroke="#14506b" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="26.0" y="295.1" font-size="19" fill="#14506b" text-anchor="start" font-weight="400" font-style="italic">Az út ára: 8580 Ft</text>
+</g>
+</g>
+</svg>

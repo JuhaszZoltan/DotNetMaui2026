@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 506 494" width="506" height="494" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<g transform="translate(0 0)">
+<rect x="0.75" y="0.75" width="234.5" height="468.5" rx="24" fill="#1b2330"/>
+<clipPath id="scr140557067604368"><rect x="7" y="7" width="222" height="456" rx="18"/></clipPath>
+<g clip-path="url(#scr140557067604368)">
+<rect x="7" y="7" width="222" height="456" fill="#ffffff"/>
+<rect x="7" y="7" width="222" height="18" fill="#14506b"/>
+<text x="21" y="20" font-size="9" font-weight="600" fill="#ffffff">9:41</text>
+<rect x="201" y="13" width="15" height="7" rx="1.5" fill="none" stroke="#ffffff" stroke-width="1"/>
+<rect x="7" y="25" width="222" height="34" fill="#14506b"/>
+<text x="21" y="47" font-size="13.5" font-weight="600" fill="#ffffff">Túrák</text>
+<rect x="19" y="71" width="198" height="28" rx="3" fill="#ffffff" stroke="#8c97a6" stroke-width="1"/>
+<text x="26.0" y="89.0" font-size="11.5" fill="#5d6878" text-anchor="start" font-weight="400" font-style="italic">Mátra</text>
+<path d="M198 82.0 l5 6 l5 -6" fill="none" stroke="#5d6878" stroke-width="1.5"/>
+<rect x="19" y="107" width="198" height="19.9" rx="3" fill="#e6f0f4" stroke="#14506b" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="26.0" y="120.8" font-size="10.5" fill="#14506b" text-anchor="start" font-weight="400" font-style="italic">3 túra</text>
+<rect x="19" y="134.95" width="198" height="132" rx="3" fill="#ffffff" stroke="#8c97a6" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="28.0" y="150.9" font-size="12.5" fill="#1b2330" text-anchor="start" font-weight="500">Kékestető körút</text>
+<text x="28.0" y="166.9" font-size="10.5" fill="#5d6878" text-anchor="start" font-weight="400">Mátra · 12.5 km · körtúra</text>
+<path d="M25 178.95 H211" stroke="#e9ecf1" stroke-width="1"/>
+<text x="28.0" y="194.9" font-size="12.5" fill="#1b2330" text-anchor="start" font-weight="500">Galya-tető gerincút</text>
+<text x="28.0" y="210.9" font-size="10.5" fill="#5d6878" text-anchor="start" font-weight="400">Mátra · 18.2 km</text>
+<path d="M25 222.95 H211" stroke="#e9ecf1" stroke-width="1"/>
+<text x="28.0" y="238.9" font-size="12.5" fill="#1b2330" text-anchor="start" font-weight="500">Mátraházai erdei tanösvény</text>
+<text x="28.0" y="254.9" font-size="10.5" fill="#5d6878" text-anchor="start" font-weight="400">Mátra · 3.4 km · körtúra</text>
+<rect x="7" y="423" width="222" height="40" fill="#f3f5f8"/><path d="M7 423 H229" stroke="#8c97a6" stroke-width="0.8"/>
+<circle cx="62.5" cy="436" r="5" fill="#14506b" stroke="#14506b" stroke-width="1.3"/>
+<text x="62.5" y="455" font-size="9.5" fill="#14506b" text-anchor="middle" font-weight="600">Túrák</text>
+<circle cx="173.5" cy="436" r="5" fill="none" stroke="#5d6878" stroke-width="1.3"/>
+<text x="173.5" y="455" font-size="9.5" fill="#5d6878" text-anchor="middle" font-weight="400">Új túra</text>
+</g>
+<text x="118.0" y="487" font-size="11.5" fill="#14506b" text-anchor="middle" font-style="italic">lista a szerverről (GET)</text>
+</g>
+<g transform="translate(270 0)">
+<rect x="0.75" y="0.75" width="234.5" height="468.5" rx="24" fill="#1b2330"/>
+<clipPath id="scr140557065228304"><rect x="7" y="7" width="222" height="456" rx="18"/></clipPath>
+<g clip-path="url(#scr140557065228304)">
+<rect x="7" y="7" width="222" height="456" fill="#ffffff"/>
+<rect x="7" y="7" width="222" height="18" fill="#14506b"/>
+<text x="21" y="20" font-size="9" font-weight="600" fill="#ffffff">9:41</text>
+<rect x="201" y="13" width="15" height="7" rx="1.5" fill="none" stroke="#ffffff" stroke-width="1"/>
+<rect x="7" y="25" width="222" height="34" fill="#14506b"/>
+<text x="21" y="47" font-size="13.5" font-weight="600" fill="#ffffff">Új túra</text>
+<rect x="19" y="71" width="198" height="28" rx="3" fill="#ffffff" stroke="#8c97a6" stroke-width="1"/>
+<text x="26.0" y="89.0" font-size="11.5" fill="#5d6878" text-anchor="start" font-weight="400" font-style="italic">a túra neve</text>
+<rect x="19" y="107" width="198" height="28" rx="3" fill="#ffffff" stroke="#8c97a6" stroke-width="1"/>
+<text x="26.0" y="125.0" font-size="11.5" fill="#5d6878" text-anchor="start" font-weight="400" font-style="italic">tájegység</text>
+<rect x="19" y="143" width="198" height="28" rx="3" fill="#ffffff" stroke="#8c97a6" stroke-width="1"/>
+<text x="26.0" y="161.0" font-size="11.5" fill="#5d6878" text-anchor="start" font-weight="400" font-style="italic">hossz (km)</text>
+<text x="19.0" y="195.0" font-size="12.5" fill="#1b2330" text-anchor="start" font-weight="400">körtúra</text>
+<rect x="181" y="182" width="36" height="18" rx="9" fill="#8c97a6"/>
+<circle cx="190" cy="191" r="7" fill="#ffffff"/>
+<rect x="19" y="211" width="198" height="32" rx="6" fill="#14506b"/>
+<text x="118.0" y="231.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="500">Felvétel</text>
+<rect x="7" y="423" width="222" height="40" fill="#f3f5f8"/><path d="M7 423 H229" stroke="#8c97a6" stroke-width="0.8"/>
+<circle cx="62.5" cy="436" r="5" fill="none" stroke="#5d6878" stroke-width="1.3"/>
+<text x="62.5" y="455" font-size="9.5" fill="#5d6878" text-anchor="middle" font-weight="400">Túrák</text>
+<circle cx="173.5" cy="436" r="5" fill="#14506b" stroke="#14506b" stroke-width="1.3"/>
+<text x="173.5" y="455" font-size="9.5" fill="#14506b" text-anchor="middle" font-weight="600">Új túra</text>
+</g>
+<text x="118.0" y="487" font-size="11.5" fill="#14506b" text-anchor="middle" font-style="italic">új elem küldése (POST)</text>
+</g>
+</svg>

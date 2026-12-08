@@ -1,0 +1,47 @@
+/* A jegyzet saját tördelése: szövegesebb anyag, mint a feladatgyűjtemény.
+   A blokkok (.keep) törhetnek, de csak listaelemek és táblázatsorok között;
+   a kódblokk egyben marad, a címke a tartalmával együtt. Az „Új elem” doboz
+   bekezdések között törhet: a telefonkeretes ábrák magasak, és a nem törhető
+   dobozok fél oldalakat hagynának üresen. */
+.keep { break-inside: auto; }
+ul, ol { break-inside: auto; }
+li { break-inside: avoid; }
+table { break-inside: auto; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+pre, div.sourceCode { break-inside: avoid; }
+/* A hosszú (legalább 24 soros) kódblokk két oldalra törhet, mindkét felén legalább 6 sorral. */
+div.sourceCode:has(pre > code > span:nth-child(24)),
+div.sourceCode:has(pre > code > span:nth-child(24)) > pre {
+  break-inside: auto; orphans: 6; widows: 6; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+blockquote { break-inside: auto; }
+blockquote > p:first-child { break-after: avoid; }
+blockquote p, blockquote li { break-inside: avoid; }
+p { orphans: 3; widows: 3; }
+p:has(+ pre), p:has(+ div.sourceCode), p:has(+ blockquote) { break-after: avoid; }
+
+/* A fejezetzáró doboz ne kerüljön egyedül új oldalra: a gyakorló feladatok
+   két utolsó eleme vele megy. */
+.keep:has(> ol:last-child):has(+ .keep > blockquote:first-child),
+.keep:has(> ol:last-child):has(+ .keep > blockquote:first-child) > ol,
+.keep:has(> ol:last-child):has(+ .keep > blockquote:first-child) > ol > li:nth-last-child(-n+2) {
+  break-after: avoid;
+}
+
+/* Tíz vagy több elemű számozott lista: a kétjegyű sorszámnak több hely kell. */
+ol:has(> li:nth-child(10)) { padding-left: 20pt; }
+
+/* A címsor utáni bevezető bekezdés ne törjön ketté két oldal között. */
+h2 + p, h3 + p { break-inside: avoid; }
+
+/* UI-vázlatok és képernyőképek: középre; a vázlatnak saját kerete van */
+p.figure { text-align: center; margin: 0.6em 0; break-inside: avoid; }
+p.figure img { max-width: 100%; height: auto; }
+p.figure img.shot { border: 1px solid #c8c8c8; }
+p:has(+ p.figure) { break-after: avoid; }
+
+/* A kiegészítők feladatfeje (szint, pont, legkorábbi fejezet) és az ábra előtti
+   bekezdés ne maradjon egyedül az oldal alján. */
+p:has(> span.meta) { break-after: avoid; }
+p:has(+ p.figure) { break-after: avoid; }

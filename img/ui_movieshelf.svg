@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 506 494" width="506" height="494" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<g transform="translate(0 0)">
+<rect x="0.75" y="0.75" width="234.5" height="468.5" rx="24" fill="#1b2330"/>
+<clipPath id="scr140557069249104"><rect x="7" y="7" width="222" height="456" rx="18"/></clipPath>
+<g clip-path="url(#scr140557069249104)">
+<rect x="7" y="7" width="222" height="456" fill="#ffffff"/>
+<rect x="7" y="7" width="222" height="18" fill="#14506b"/>
+<text x="21" y="20" font-size="9" font-weight="600" fill="#ffffff">9:41</text>
+<rect x="201" y="13" width="15" height="7" rx="1.5" fill="none" stroke="#ffffff" stroke-width="1"/>
+<rect x="7" y="25" width="222" height="34" fill="#14506b"/>
+<text x="21" y="47" font-size="13.5" font-weight="600" fill="#ffffff">Filmek</text>
+<text x="16.0" y="75.0" font-size="12.5" fill="#1b2330" text-anchor="start" font-weight="500">Kontroll</text>
+<text x="16.0" y="91.0" font-size="10.5" fill="#5d6878" text-anchor="start" font-weight="400">2003 · thriller</text>
+<text x="220.0" y="83.0" font-size="12.5" fill="#14506b" text-anchor="end" font-weight="500">8/10</text>
+<path d="M13 105 H223" stroke="#e9ecf1" stroke-width="1"/>
+<text x="16.0" y="121.0" font-size="12.5" fill="#1b2330" text-anchor="start" font-weight="500">Macskafogó</text>
+<text x="16.0" y="137.0" font-size="10.5" fill="#5d6878" text-anchor="start" font-weight="400">1986 · animáció</text>
+<text x="220.0" y="129.0" font-size="12.5" fill="#14506b" text-anchor="end" font-weight="500">9/10</text>
+<path d="M13 151 H223" stroke="#e9ecf1" stroke-width="1"/>
+<text x="16.0" y="167.0" font-size="12.5" fill="#1b2330" text-anchor="start" font-weight="500">A tanú</text>
+<text x="16.0" y="183.0" font-size="10.5" fill="#5d6878" text-anchor="start" font-weight="400">1969 · szatíra</text>
+<text x="220.0" y="175.0" font-size="12.5" fill="#14506b" text-anchor="end" font-weight="500">9/10</text>
+<rect x="7" y="423" width="222" height="40" fill="#f3f5f8"/><path d="M7 423 H229" stroke="#8c97a6" stroke-width="0.8"/>
+<circle cx="62.5" cy="436" r="5" fill="#14506b" stroke="#14506b" stroke-width="1.3"/>
+<text x="62.5" y="455" font-size="9.5" fill="#14506b" text-anchor="middle" font-weight="600">Filmek</text>
+<circle cx="173.5" cy="436" r="5" fill="none" stroke="#5d6878" stroke-width="1.3"/>
+<text x="173.5" y="455" font-size="9.5" fill="#5d6878" text-anchor="middle" font-weight="400">Statisztika</text>
+</g>
+<text x="118.0" y="487" font-size="11.5" fill="#14506b" text-anchor="middle" font-style="italic">Filmek fül</text>
+</g>
+<g transform="translate(270 0)">
+<rect x="0.75" y="0.75" width="234.5" height="468.5" rx="24" fill="#1b2330"/>
+<clipPath id="scr140557067604368"><rect x="7" y="7" width="222" height="456" rx="18"/></clipPath>
+<g clip-path="url(#scr140557067604368)">
+<rect x="7" y="7" width="222" height="456" fill="#ffffff"/>
+<rect x="7" y="7" width="222" height="18" fill="#14506b"/>
+<text x="21" y="20" font-size="9" font-weight="600" fill="#ffffff">9:41</text>
+<rect x="201" y="13" width="15" height="7" rx="1.5" fill="none" stroke="#ffffff" stroke-width="1"/>
+<rect x="7" y="25" width="222" height="34" fill="#14506b"/>
+<text x="21" y="47" font-size="13.5" font-weight="600" fill="#ffffff">Statisztika</text>
+<rect x="19" y="71" width="198" height="30.4" rx="3" fill="#e6f0f4" stroke="#14506b" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="26.0" y="92.0" font-size="16" fill="#14506b" text-anchor="start" font-weight="400" font-style="italic">3 film a polcon</text>
+<rect x="19" y="109.4" width="198" height="23.8" rx="3" fill="#e6f0f4" stroke="#14506b" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="26.0" y="125.8" font-size="12.5" fill="#14506b" text-anchor="start" font-weight="400" font-style="italic">Átlagos értékelés: 8.7</text>
+<rect x="19" y="141.15" width="198" height="23.8" rx="3" fill="#e6f0f4" stroke="#14506b" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="26.0" y="157.5" font-size="12.5" fill="#14506b" text-anchor="start" font-weight="400" font-style="italic">A legjobb: Macskafogó (9/10)</text>
+<text x="19.0" y="195.4" font-size="12.5" fill="#1b2330" text-anchor="start" font-weight="600">Műfajok</text>
+<rect x="19" y="207.775" width="198" height="78" rx="3" fill="#ffffff" stroke="#8c97a6" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="28.0" y="225.3" font-size="12.5" fill="#1b2330" text-anchor="start" font-weight="400">animáció: 1 film</text>
+<path d="M25 233.775 H211" stroke="#e9ecf1" stroke-width="1"/>
+<text x="28.0" y="251.3" font-size="12.5" fill="#1b2330" text-anchor="start" font-weight="400">szatíra: 1 film</text>
+<path d="M25 259.775 H211" stroke="#e9ecf1" stroke-width="1"/>
+<text x="28.0" y="277.3" font-size="12.5" fill="#1b2330" text-anchor="start" font-weight="400">thriller: 1 film</text>
+<rect x="7" y="423" width="222" height="40" fill="#f3f5f8"/><path d="M7 423 H229" stroke="#8c97a6" stroke-width="0.8"/>
+<circle cx="62.5" cy="436" r="5" fill="none" stroke="#5d6878" stroke-width="1.3"/>
+<text x="62.5" y="455" font-size="9.5" fill="#5d6878" text-anchor="middle" font-weight="400">Filmek</text>
+<circle cx="173.5" cy="436" r="5" fill="#14506b" stroke="#14506b" stroke-width="1.3"/>
+<text x="173.5" y="455" font-size="9.5" fill="#14506b" text-anchor="middle" font-weight="600">Statisztika</text>
+</g>
+<text x="118.0" y="487" font-size="11.5" fill="#14506b" text-anchor="middle" font-style="italic">Statisztika fül</text>
+</g>
+</svg>
