@@ -2,9 +2,14 @@
 
 Jegyzet és feladatgyűjtemény mobilalkalmazás-fejlesztéshez, C# nyelven. Azoknak szól, akik a Windows Forms alapjait már ismerik, de mobilalkalmazást és XML-t még nem láttak. Az első fejezet a környezet beállításával és az első appal indul, a kilencedik egy teljes alkalmazással zár, amely ugyanabból a kódból Androidon és Windowson is fut.
 
-**Verzió:** [0.1](https://github.com/JuhaszZoltan/DotNetMaui2026/releases/tag/v0.1) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
+**Verzió:** [0.9](https://github.com/JuhaszZoltan/DotNetMaui2026/releases/tag/v0.9) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
 
 Legfrissebb verzió: https://github.com/JuhaszZoltan/DotNetMaui2026/releases/latest
+
+A kiadás oldaláról két fájl tölthető le (a név végén a verziószám áll):
+
+- `DotNetMauiNotes2026ByJZv….pdf`: a jegyzet;
+- `DotNetMauiFiles2026ByJZv….zip`: a feladatok adatfájljai, vagyis a `data` mappa.
 
 ## Jegyzet
 
@@ -40,6 +45,7 @@ DotNetMaui2026/
 │   └── README.md             melyik fájl melyik feladathoz kell
 ├── tools/
 │   ├── build.sh              a PDF újraépítése egy lépésben
+│   ├── release.sh            a kiadás két letölthető fájlja a release mappába (PDF és zip)
 │   ├── mauisvg.py            a UI-vázlatok rajzolója
 │   ├── figures.py            a UI-vázlatok leírása
 │   └── pdf/
@@ -72,7 +78,7 @@ Kell hozzá: Python 3, [pandoc](https://pandoc.org/), Node.js és [Playwright](h
 sh tools/build.sh
 ```
 
-Az eredmény a `maui-notes.pdf`, amelyet a `.gitignore` kihagy a repóból. A kész PDF a kiadások (releases) oldaláról tölthető le.
+Az eredmény a `maui-notes.pdf`, amelyet a `.gitignore` kihagy a repóból. A kész PDF a kiadások (releases) oldaláról tölthető le. A kiadás két fájlját a `sh tools/release.sh 0.9.0` készíti el a `release` mappába; a zip a legutóbbi commit `data` mappájából készül.
 
 A UI-vázlatok a `tools/figures.py` leírásaiból készülnek: `python3 tools/mauisvg.py img` (Pillow kell hozzá).
 
@@ -81,8 +87,10 @@ A UI-vázlatok a `tools/figures.py` leírásaiból készülnek: `python3 tools/m
 A verziószám a [Semantic Versioning](https://semver.org/lang/hu/) szerkezetét követi (MAJOR.MINOR.PATCH), egy jegyzetre alkalmazva:
 
 - **MAJOR:** az 1.0 akkor jelenik meg, amikor mind a kilenc fejezet és a három függelék lektorált. Utána akkor nő, ha a jegyzet felépítése alapjaiban változik (például a fejezetek sorrendje vagy beosztása).
-- **MINOR:** új fejezet, függelék vagy feladat, illetve olyan átrendezés, amely megváltoztatja a feladatok számozását.
-- **PATCH:** javítás, pontosítás, tördelés, illetve a meglévő feladatok módszerének igazítása, új feladat és átszámozás nélkül.
+- **MINOR:** az 1.0 előtt a megírt fejezetek száma: a 0.9-ben mind a kilenc fejezet megvan. Az 1.0 után új fejezet, függelék vagy feladat, illetve olyan átrendezés növeli, amely megváltoztatja a feladatok számozását.
+- **PATCH:** javítás, pontosítás, tördelés, illetve a meglévő feladatok módszerének igazítása, új feladat és átszámozás nélkül (például 0.9.1).
+
+Az első kiadás még más számozással, 0.1 néven jelent meg; abban is mind a kilenc fejezet benne van.
 
 A változások részletei a [CHANGELOG.md](CHANGELOG.md) fájlban vannak.
 

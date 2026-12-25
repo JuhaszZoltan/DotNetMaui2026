@@ -51,6 +51,8 @@ Az A függelék az összes megfeleltetést egy táblázatban adja.
 
 **Milyen eszközökkel?** Visual Studio 2026, .NET 10, Android emulátor. A 01–08. fejezethez külön telepítendő csomag (NuGet package) nem kell; a 09. fejezet egyet használ, a CommunityToolkit.Mvvm csomagot.
 
+**Honnan vannak az adatfájlok?** Két feladathoz (4.3 és 9.2) kész adatfájl tartozik. A jegyzet [kiadási oldaláról](https://github.com/JuhaszZoltan/DotNetMaui2026/releases/latest) töltheted le: a PDF mellett ott van a `DotNetMauiFiles2026ByJZ` kezdetű zip fájl, benne a `data` mappa.
+
 **Elnevezés, tiszta kód.** Beszédes, angol nevek; a felületen megjelenő szöveg magyar. A vezérlők neve a Microsoft mai szokását követi: a típus a név végén áll, kiírva (`saveButton`, `resultLabel`), az eseménykezelőké `On` szóval kezdődik (`OnSaveClicked`). Ez más, mint amit Windows Formsban megszoktál (`btnSave`, `btnSave_Click`); a váltás okát a 02. fejezet „Eddig így volt, innentől így lesz” része mondja el. Sorszámozott név (`button1`, `label2`) nincs.
 
 **Felkészítés a tesztelésre.** Minden feladat végén az **Ellenőrizd** táblázat tesztesetek (test case) listája: mit csinálsz, és mi az elvárt eredmény (expected result).
@@ -163,9 +165,11 @@ Egy telefonos app ugyanúgy C# program, mint egy WinForms-alkalmazás, csak nem 
 5. Most válaszd az indítógomb listájában: **Android Emulators** → **Android Emulator**, és kattints az indítógombra. Első alkalommal a Visual Studio több lépésben letölti, ami kell:
    - az Android SDK licencét fogadd el (**Accept**), a Windows rendszergazdai kérdésére válaszolj igennel;
    - ha megjelenik az *Android SDK Platform is missing* ablak: **Install**;
-   - a **New Device** ablakban hagyd meg az ajánlott készüléket (egy Pixel telefon), és kattints a **Create** gombra. Ez letölti a virtuális telefon rendszerképét (system image), ami megint több gigabájt.
+   - a **New Device** ablakban hagyd meg az ajánlott készüléket (**Base Device**: egy Pixel telefon), az **OS** listában pedig válaszd az **API 36** sort, akkor is, ha a Visual Studio újabbat ajánl. Kattints a **Create** gombra. Ez letölti a virtuális telefon rendszerképét (system image), ami megint több gigabájt.
 6. Ha a készülék létrejött, zárd be az **Android Device Manager** ablakot. Az indítógombon most már a készülék neve áll (például *Pixel 7 - API 36*). Kattints rá.
 7. Elindul az emulátor (az első indítás 1–2 perc), a Visual Studio lefordítja az appot, telepíti a virtuális telefonra, és elindítja. Az első fordítás lassú, a többi már gyorsabb.
+
+> **Miért API 36, ha van újabb is?** A .NET 10 az API 36-hoz készült, és a virtuális telefon rendszerképének megfelelő emulátorverzió is kell. A legújabb képhez (API 37) a Visual Studio telepítette emulátor régi lehet, és akkor a készülék nem jön létre: *system image is incomplete*. Az app ettől még az újabb telefonokon is fut.
 
 **Ellenőrizd:**
 
@@ -177,6 +181,8 @@ Egy telefonos app ugyanúgy C# program, mint egy WinForms-alkalmazás, csak nem 
 | leállítod a futást (Shift+F5), majd az emulátorban megnyitod az alkalmazások listáját | a `Hello` app ott van a telepített appok között, és a Visual Studio nélkül is elindul |
 
 > **Az emulátort ne zárd be két futtatás között.** Az indítása a leglassabb lépés. Hagyd nyitva egész órán: a Visual Studio a következő F5-nél a már futó emulátorra telepít.
+
+<!-- pdf-page-break -->
 
 **Képernyőkép:** a sablonapp az emulátoron és Windowson. Ugyanaz a projekt, két külön ablakban; a Windows-ablak a rendszer sötét módját követi.
 
@@ -309,8 +315,8 @@ public partial class MainPage : ContentPage
 
 ## Gyakorló feladatok
 
-1. Hozz létre egy új MAUI-projektet `BusinessCard` néven. A kezdőképernyőn négy felirat legyen egymás alatt: a neved, az osztályod, az iskolád és a kedvenc programozási nyelved. A neved legyen nagyobb betűs, mint a többi.
-2. Hozz létre az Android Device Managerben egy második virtuális készüléket, egy táblagépet, és futtasd rajta a `BusinessCard` appot. Miben más a kép, mint a telefonon?
+1. Hozz létre egy új MAUI-projektet `AboutMe` néven. A kezdőképernyőn négy felirat legyen egymás alatt: a neved, az osztályod, az iskolád és a kedvenc programozási nyelved. A neved legyen nagyobb betűs, mint a többi.
+2. Hozz létre az Android Device Managerben egy második virtuális készüléket, egy táblagépet, és futtasd rajta az `AboutMe` appot. Miben más a kép, mint a telefonon?
 3. Írd le a saját szavaiddal három mondatban, mi a különbség a *Windows Machine* és az *Android Emulator* célpont között, és mikor melyiket használnád.
 
 > **Vizsgaremekhez**
@@ -567,6 +573,8 @@ public partial class MainPage : ContentPage
 
 ---
 
+<!-- pdf-page-break -->
+
 ## Eddig így volt, innentől így lesz
 
 A 2.2 feladatban két szokás megváltozott ahhoz képest, amit Windows Formsban tanultál. Ez nem a MAUI szeszélye. A WinForms-szokások egy harmincéves hagyományt követtek, amely kezdőként sokat segít. A MAUI-világ a Microsoft mai elnevezési szokásait használja, és egy munkahelyen is ezekkel fogsz találkozni. A jegyzet innentől végig ezeket követi.
@@ -736,7 +744,7 @@ private async void OnClearClicked(object? sender, EventArgs e)
 >
 > Ugyanilyen változás-esemény az `Entry` elem `TextChanged` eseménye: minden leütés után lefut.
 
-> **WinFormsban:** a `Slider` megfelelője a `TrackBar` volt, a `ValueChanged` ott `Scroll` néven futott. A `TextChanged` ugyanaz.
+> **WinFormsban:** a `Slider` megfelelője a `TrackBar` volt. `ValueChanged` eseménye annak is van, de a tervező dupla kattintásra a `Scroll` eseményt kínálta. A `TextChanged` ugyanaz.
 
 > **Miért az esemény az utolsó attribútum?** A rendszer a XAML-t fentről lefelé építi fel, egy elemen belül pedig az attribútumokat abban a sorrendben állítja be, ahogy leírtad őket. A `Value="10"` beállítása **megváltoztatja** a csúszka értékét, tehát kiváltja a `ValueChanged` eseményt.
 >
@@ -1203,9 +1211,9 @@ A mezők az osztály elején állnak: `const int WinsNeeded = 3;`, a `names` tö
 
 ## Gyakorló feladatok
 
-1. **Hőmérséklet-átváltó.** Egy `Entry` mezőbe Celsius-fokot ír a felhasználó, az app gépelés közben mutatja Fahrenheitben (F = C × 9 / 5 + 32). Üres vagy hibás bevitelnél gondolatjel jelenjen meg.
+1. **Hőmérséklet-átváltó.** Egy `Entry` mezőbe egész Celsius-fokot ír a felhasználó, az app gépelés közben mutatja Fahrenheitben, egy tizedesjeggyel (F = C × 9 / 5 + 32; a 21 °C például 69,8 °F). Figyelj: két egész szám osztása levágja a tizedeseket. Üres vagy hibás bevitelnél gondolatjel jelenjen meg.
 2. **Jelszóellenőr.** Két `Entry` mező (az `IsPassword="True"` attribútum pontokat mutat a betűk helyett). A *Regisztráció* gomb csak akkor használható, ha a két jelszó egyezik, és legalább 8 karakter hosszú. Egy felirat írja ki, mi a baj.
-3. **Mozijegy.** `Picker`: a film; `Stepper`: a jegyek száma (1–6); `Switch`: diákjegy (20% kedvezmény); `CheckBox`: 3D (+500 Ft jegyenként). Az app folyamatosan mutatja a végösszeget, a *Foglalás* gomb felugró üzenetben összegez.
+3. **Mozijegy.** `Picker`: a film, mindegyiknek saját jegyára van; `Stepper`: a jegyek száma (1–6); `Switch`: diákjegy (20% kedvezmény a jegyárból); `CheckBox`: 3D (+500 Ft jegyenként, erre nem jár kedvezmény). Az app folyamatosan mutatja a végösszeget, a *Foglalás* gomb felugró üzenetben összegez.
 4. **Gondoltam egy számra.** A gép 1 és 100 között sorsol. A felhasználó tippel, az app megmondja, hogy a gondolt szám kisebb vagy nagyobb. Találatnál kiírja, hány tippből sikerült, és megjelenik az *Új játék* gomb.
 5. **Hibakeresés.** Mi a hiba az alábbi XAML-részletben? Három is van.
 
@@ -1257,7 +1265,7 @@ Három tárolóval szinte minden képernyő megépíthető:
 
 > **Új elem: `Padding` és `Margin`**
 >
-> - A **`Padding`** belső margó: a tároló széle és a tartalma közötti távolság. Tárolóknak és a `Border` elemnek van.
+> - A **`Padding`** belső margó: a tároló széle és a tartalma közötti távolság. Van a tárolóknak, a `Border` elemnek, és néhány vezérlőnek is, például a `Label` és a `Button` elemnek.
 > - A **`Margin`** külső margó: a vezérlő és a szomszédai közötti távolság. Minden vezérlőnek van.
 >
 > Mindkettő megadható egy számmal (minden oldalra ugyanannyi), két számmal (`"vízszintes,függőleges"`) vagy néggyel (`"bal,felső,jobb,alsó"`). A `Margin="0,20,0,0"` tehát csak fölül hagy 20 egységnyi helyet.
@@ -1334,7 +1342,7 @@ Három tárolóval szinte minden képernyő megépíthető:
 | elindítod az appot | fölül a kép, alatta a név félkövéren, majd a keretes doboz három sorral |
 | futás közben a `Spacing="12"` értékét átírod 30-ra | a kép, a név és a doboz távolabb kerül egymástól |
 | a `Border` elem `Padding` értékét 0-ra írod | a szöveg hozzáér a kerethez |
-| elforgatod a telefont | minden vízszintesen középen marad, a keret szélesebb lesz |
+| elforgatod a telefont | minden vízszintesen középen marad, a keret szélesebb lesz; a doboz alja viszont lelóg a képernyőről, mert az oldal nem görgethető (a megoldás a 3.4 feladat) |
 
 **Továbbfejlesztési lehetőségek:**
 
@@ -1462,7 +1470,7 @@ private async void OnLoginClicked(object? sender, EventArgs e)
 
 **Továbbfejlesztési lehetőségek:**
 
-- Tegyél a jelszó sora alá egy `CheckBox` vezérlőt *Jelszó mutatása* felirattal: bepipálva az `passwordEntry.IsPassword` legyen `false`.
+- Tegyél a jelszó sora alá egy `CheckBox` vezérlőt *Jelszó mutatása* felirattal: bepipálva a `passwordEntry.IsPassword` legyen `false`.
 - A *Belépés* gomb foglalja el mindkét oszlopot.
 
 ---
@@ -1668,7 +1676,7 @@ A kijelző szövegét a `long.TryParse()` alakítja számmá: ha a kijelzőn ép
 
 > **Új elem: `DatePicker` és `Editor`**
 >
-> - A `DatePicker` dátumválasztó: koppintásra naptárat nyit. A választott dátum a `Date` tulajdonság. A `MinimumDate` és a `MaximumDate` korlátozza a választható napokat.
+> - A `DatePicker` dátumválasztó: koppintásra naptárat nyit. A választott dátum a `Date` tulajdonság. A típusa `DateTime?`, vagyis `null` is lehet, ezért ha számolni akarsz vele, előbb alakítsd dátummá: `DateTime birthday = birthdayDatePicker.Date ?? DateTime.Today;` (a `??` a 3.2 feladatból ismerős). A `MinimumDate` és a `MaximumDate` korlátozza a választható napokat.
 > - Az `Editor` többsoros beviteli mező. Magasságot a `HeightRequest` ad neki.
 
 > **WinFormsban:** a `DatePicker` megfelelője a `DateTimePicker` volt. A görgetést a `Panel` vagy a `Form` `AutoScroll` tulajdonsága adta.
@@ -1832,7 +1840,8 @@ private async void OnRegisterClicked(object? sender, EventArgs e)
     <Style x:Key="TitleStyle" TargetType="Label">
         <Setter Property="FontSize" Value="28" />
         <Setter Property="FontAttributes" Value="Bold" />
-        <Setter Property="TextColor" Value="{StaticResource BrandColor}" />
+        <Setter Property="TextColor"
+                Value="{AppThemeBinding Light={StaticResource BrandColor}, Dark=#8CC8E0}" />
         <Setter Property="HorizontalOptions" Value="Center" />
     </Style>
 
@@ -1869,21 +1878,25 @@ A sötét téma háttérszínét a gyökérelem adja meg, a `Title` után:
 BackgroundColor="{AppThemeBinding Light=White, Dark=#1B2330}"
 ```
 
+A cím színe ezért a stílusban is kétféle: a sötét kékeszöld fehér háttéren jól olvasható, a sötét háttérbe viszont beleveszne, ott világosabb árnyalat kell. A gombok színe maradhat, mert a fehér felirat a saját hátterükön áll.
+
+> **Figyelem:** a név nélküli stílus **leváltja** a sablon gombstílusát, nem kiegészíti. Amit a sablon beállított, és te nem adsz meg újra, az elvész: például a gomb belső margója, és az is, hogy a gomb elszürkül, amikor a kód futás közben letiltja (`IsEnabled = false`).
+
 > **Az egész appra érvényes stílusok.** Amit a `ContentPage.Resources` elembe írsz, az csak azon az egy oldalon él. A projekt `Resources\Styles` mappájában két fájl van: a `Colors.xaml` az app színeit, a `Styles.xaml` az összes vezérlő alapstílusát tartalmazza. Amit ott írsz át, az **minden oldalon** megváltozik. Nyisd meg a `Colors.xaml` fájlt, és keresd meg a `Primary` nevű színt: ettől lilák a sablon gombjai.
 
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
-| elindítod az appot | a cím nagy, félkövér, kékeszöld; a két gomb egyforma, lekerekített |
+| elindítod az appot | a cím nagy, félkövér, kékeszöld (világos témában); a két gomb egyforma, lekerekített |
 | a `BrandColor` értékét átírod `#8B1E3F`-re, és mentesz | a cím és mindkét gomb színe egyszerre megváltozik |
 | az egyik gombra ráírod: `BackgroundColor="Gray"` | csak az az egy gomb lesz szürke |
-| az emulátoron a *Settings → Display → Dark theme* kapcsolót átváltod | az app háttere sötét lesz |
+| az emulátoron a *Settings → Display → Dark theme* kapcsolót átváltod | az app háttere sötét, a cím világoskék lesz, és jól olvasható |
 | a `Resources\Styles\Colors.xaml` fájlban átírod a `Primary` színt | a beviteli mezők kiemelése és a többi alapértelmezett szín is megváltozik |
 
 **Továbbfejlesztési lehetőségek:**
 
-- A cím színe is függjön a témától: sötét témában legyen világosabb.
+- A gombok színe is függjön a témától: sötét témában legyen világosabb a hátterük és sötét a feliratuk.
 - Készíts `HintStyle` néven stílust kis betűs, szürke segítő szövegekhez, és használd a gombok alatt.
 - Vidd át a `BrandColor` színt és a gombstílust a `Colors.xaml`, illetve a `Styles.xaml` fájlba, hogy az app minden oldalán érvényes legyen.
 
@@ -1892,9 +1905,9 @@ BackgroundColor="{AppThemeBinding Light=White, Dark=#1B2330}"
 ## Gyakorló feladatok
 
 1. **Profiloldal.** Fölül kör alakú kép, alatta név és egy mondatos bemutatkozás, alatta egy sorban három szám felirattal (*bejegyzés*, *követő*, *követett*). A három számot egy háromoszlopos `Grid` rendezze el egyforma szélesen.
-2. **Telefontárcsázó.** Fölül kijelző, alatta 3×4-es rácsban a számok, a `*` és a `#`, legalul zöld *Hívás* gomb teljes szélességben. A gombok a kijelzőhöz fűzik a karakterüket; egy `⌫` gomb az utolsót törli. A számgomboknak egyetlen közös eseménykezelőjük legyen.
+2. **Telefontárcsázó.** Fölül kijelző, alatta 3×4-es rácsban a számok, a `*` és a `#`, legalul zöld *Hívás* gomb teljes szélességben. A gombok a kijelzőhöz fűzik a karakterüket; egy `⌫` gomb az utolsót törli (üres kijelzőnél ne történjen semmi). A számgomboknak egyetlen közös eseménykezelőjük legyen.
 3. **Beállítások.** Görgethető oldal három keretezett (`Border`) csoporttal: *Értesítések* (három kapcsoló), *Megjelenés* (betűméret csúszka, alatta mintaszöveg, amely a csúszkát követi), *Fiók* (név, e-mail). Legalul *Mentés* gomb.
-4. **Fizetés felosztása.** Kétoszlopos `Grid`: a számla összege, a résztvevők száma (`Stepper`), a borravaló százaléka (`Slider`). Legalul nagy betűkkel az egy főre jutó összeg, a képernyő aljához igazítva.
+4. **Fizetés felosztása.** Kétoszlopos `Grid`: a számla összege, a résztvevők száma (`Stepper`, legalább 1), a borravaló százaléka (`Slider`). Legalul nagy betűkkel az egy főre jutó összeg, egész forintra felfelé kerekítve, a képernyő aljához igazítva.
 5. **Mi a hiba?** Az alábbi rácsban a gomb nem a második sorba kerül, hanem ráül a feliratra. Miért?
 
 ```xml
@@ -2022,7 +2035,7 @@ private async void OnAddClicked(object? sender, EventArgs e)
 }
 ```
 
-3. A *Töröl* gomb a kijelölt tételt veszi ki a gyűjteményből. Az `UpdateCount()` a darabszámot írja ki.
+3. A *Töröl* gomb a kijelölt tételt veszi ki a gyűjteményből, utána megszünteti a kijelölést. Enélkül a `SelectedItem` a már törölt tételre mutatna, és a következő *Töröl* nem szólna, hogy nincs kijelölés. Az `UpdateCount()` a darabszámot írja ki.
 
 ```csharp
 private async void OnDeleteClicked(object? sender, EventArgs e)
@@ -2036,6 +2049,7 @@ private async void OnDeleteClicked(object? sender, EventArgs e)
     }
 
     items.Remove(selected);
+    itemsCollectionView.SelectedItem = null;
     UpdateCount();
 }
 
@@ -2052,7 +2066,7 @@ private void UpdateCount()
 }
 ```
 
-Figyeld meg: a kód sehol nem nyúl a `itemsCollectionView` tartalmához. Csak az `items` gyűjteményt módosítja, a képernyő magától frissül.
+Figyeld meg: a kód sehol nem nyúl az `itemsCollectionView` tartalmához. Csak az `items` gyűjteményt módosítja, a képernyő magától frissül.
 
 **Ellenőrizd:**
 
@@ -2062,8 +2076,9 @@ Figyeld meg: a kód sehol nem nyúl a `itemsCollectionView` tartalmához. Csak a
 | beírod: `kenyér`, *Hozzáad* | a tétel megjelenik, a mező kiürül, alul: *1 tétel* |
 | üres mezővel: *Hozzáad* | semmi nem történik |
 | újra beírod: `kenyér`, *Hozzáad* | felugró üzenet: *A listán már van: kenyér* |
-| kijelölés nélkül: *Töröl* | felugró üzenet: *Előbb koppints egy elemre!* |
+| kijelölés nélkül: *Töröl* (ha a billentyűzet takarja a gombot, előbb zárd be a *vissza* gombbal) | felugró üzenet: *Előbb koppints egy elemre!* |
 | egy tételre koppintasz, *Töröl* | a tétel eltűnik, a darabszám csökken |
+| kijelölés nélkül még egyszer: *Töröl* | megint felugró üzenet: *Előbb koppints egy elemre!* |
 | felveszel húsz tételt | a lista görgethető, a felső és az alsó sor a helyén marad |
 
 **Továbbfejlesztési lehetőségek:**
@@ -2102,7 +2117,7 @@ Figyeld meg: a kód sehol nem nyúl a `itemsCollectionView` tartalmához. Csak a
 >
 > A sablonon belül a **`{Binding Name}`** azt jelenti: ide az aktuális elem `Name` tulajdonságának értéke kerül. Ezt hívjuk adatkötésnek (data binding): a felület egy tulajdonsága össze van kötve az adat egy tulajdonságával.
 >
-> - Az **`x:DataType`** megmondja a fordítónak, milyen típusú elemeket rajzol a sablon. Így már fordításkor kiderül, ha elgépelted egy tulajdonság nevét. Mindig írd ki.
+> - Az **`x:DataType`** megmondja a fordítónak, milyen típusú elemeket rajzol a sablon. Így a fordító figyelmeztet (warning), ha elgépelted egy tulajdonság nevét. Mindig írd ki.
 > - A saját osztályod nevét a XAML alapból nem ismeri. A gyökérelembe ezért felveszed a saját névteredet: `xmlns:local="clr-namespace:MenuCard"`, és az osztályra `local:Dish` néven hivatkozol.
 > - A `StringFormat` formázza az értéket: `{Binding Price, StringFormat='{0} Ft'}` eredménye például `2400 Ft`.
 
@@ -2220,7 +2235,13 @@ A kijelölés megszüntetése (`SelectedItem = null`) maga is kiváltja a `Selec
 | elindítod az appot | öt sor; mindegyikben név félkövéren, alatta szürkén a kategória, jobbra az ár |
 | a *Rántott sajt* sorra koppintasz | felugró üzenet: *3600 Ft*, *Húsmentes étel.* |
 | bezárod, és újra ugyanarra koppintasz | az üzenet újra megjelenik |
-| a XAML-ben a `{Binding Name}` helyére `{Binding Nev}` kerül | fordítási hiba: a `Dish` osztálynak nincs `Nev` tulajdonsága |
+| a XAML-ben a `{Binding Name}` helyére `{Binding Nev}` kerül | az app elindul, de a nevek helye üres; az *Error List* ablakban figyelmeztetés: *MAUIG2045*, a `Dish` osztálynak nincs `Nev` tulajdonsága |
+
+> **Tipp: legyen hiba a figyelmeztetésből.** Egy figyelmeztetés könnyen elkerüli a figyelmedet, az elgépelt kötés pedig csak annyit mutat, hogy valami üres. Ha a projektfájl (`.csproj`) első `PropertyGroup` elemébe felveszed ezt a sort, az elgépelt név megállítja a fordítást:
+>
+> ```xml
+> <WarningsAsErrors>$(WarningsAsErrors);MAUIG2045</WarningsAsErrors>
+> ```
 
 **Továbbfejlesztési lehetőségek:**
 
@@ -2256,7 +2277,7 @@ A kijelölés megszüntetése (`SelectedItem = null`) maga is kiváltja a `Selec
 >
 > Mivel többször is lefuthat, ügyelni kell rá, hogy az adatot csak egyszer töltsd be.
 
-> **WinFormsban:** az `OnAppearing()` megfelelője a `Form` `Load` eseménye volt.
+> **WinFormsban:** erre a `Form` `Load` eseményét használtad. A különbség: a `Load` egyszer fut le, az `OnAppearing()` viszont minden megjelenéskor, ebben inkább az `Activated` eseményre hasonlít.
 
 > **Új elem: saját `async` metódus**
 >
@@ -2268,7 +2289,7 @@ A kijelölés megszüntetése (`SelectedItem = null`) maga is kiváltja a `Selec
 > await LoadDishesAsync();
 > ```
 
-**Adatfájl:** `dishes.csv`, UTF-8 kódolású, az első sora fejléc, az elválasztó vessző. A jegyzet `data` mappájában találod; másold a projekt `Resources\Raw` mappájába.
+**Adatfájl:** `dishes.csv`, UTF-8 kódolású, az első sora fejléc, az elválasztó vessző. A jegyzet [kiadási oldaláról](https://github.com/JuhaszZoltan/DotNetMaui2026/releases/latest) letölthető zip fájl `data` mappájában találod; másold a projekt `Resources\Raw` mappájába.
 
 ```text
 name,category,price,vegetarian
@@ -2375,7 +2396,7 @@ A sor végéről a `Trim()` levágja a sortörés maradékát: a Windowson kész
 >
 > Az `EmptyView` azt adja meg, mi látsszon, ha a listának nincs eleme. Üres képernyő helyett a felhasználó megtudja, hogy a keresésnek nincs találata.
 
-**Felület:** a `CollectionView` egy négysoros `Grid` harmadik sorába kerül. Fölötte a keresőmező és a két szűrő, alatta a találatok száma. A `MainPage.xaml` eleje:
+**Felület:** a `CollectionView` egy négysoros `Grid` harmadik sorába kerül. Fölötte a keresőmező és a két szűrő, alatta a találatok száma. A lista a régi attribútumait megtartja, a `SelectionChanged` eseménykezelőt is, ezért a koppintásra felugró üzenet továbbra is működik. A `MainPage.xaml` eleje:
 
 ```xml
 <Grid RowDefinitions="Auto,Auto,*,Auto">
@@ -2398,7 +2419,8 @@ A sor végéről a `Trim()` levágja a sortörés maradékát: a Windowson kész
 
     <CollectionView Grid.Row="2"
                     x:Name="dishesCollectionView"
-                    SelectionMode="Single">
+                    SelectionMode="Single"
+                    SelectionChanged="OnDishesSelectionChanged">
 ```
 
 A sablon (`CollectionView.ItemTemplate`) ugyanaz, mint eddig. Utána, még a `CollectionView` elemen belül jön az üres lista szövege, majd a rács utolsó sora:
@@ -2467,7 +2489,7 @@ private void ApplyFilter()
     string category = (string?)categoryPicker.SelectedItem ?? AllCategories;
 
     List<Dish> result = dishes
-        .Where(d => d.Name.Contains(text, StringComparison.CurrentCultureIgnoreCase))
+        .Where(d => d.Name.Contains(text, StringComparison.OrdinalIgnoreCase))
         .Where(d => category == AllCategories || d.Category == category)
         .Where(d => !vegetarianSwitch.IsToggled || d.IsVegetarian)
         .OrderBy(d => d.Price)
@@ -2479,7 +2501,31 @@ private void ApplyFilter()
 }
 ```
 
-A `Contains()` második paramétere miatt a keresés nem különbözteti meg a kis- és nagybetűt. Az üres keresőszöveget minden név tartalmazza, ezért üres mezőnél a névszűrő mindent átenged.
+A `Contains()` második paramétere miatt a keresés nem különbözteti meg a kis- és nagybetűt, az ékezetesek között sem. Az üres keresőszöveget minden név tartalmazza, ezért üres mezőnél a névszűrő mindent átenged.
+
+> **Jó tudni: a .NET ismeri a magyar kettős betűket**
+>
+> A nyelvi beállítást követő összehasonlítás magyar beállításnál a kettős betűt (*cs*, *dz*, *dzs*, *gy*, *ly*, *ny*, *sz*, *ty*, *zs*) **egyetlen betűnek** veszi. A *kőszívű* szóban így nincs *s*, csak *sz*. A hosszú kettős betű is egyben marad: a *ggy* két *gy*.
+>
+> Ha a `StringComparison` másik gyakori értékét, a `CurrentCultureIgnoreCase`-t írod a `Contains()` metódusba, akkor ugyanaz a kód a két platformon mást ad. A *Hideg meggyleves* keresése magyar beállítással:
+>
+> | Eddig beírtad | `CurrentCultureIgnoreCase`, Windows | ugyanaz Androidon | `OrdinalIgnoreCase` |
+> |---|---|---|---|
+> | `me` | megtalálja | megtalálja | megtalálja |
+> | `meg` | **nem találja** | megtalálja | megtalálja |
+> | `megg` | **nem találja** | megtalálja | megtalálja |
+> | `meggy` | megtalálja | megtalálja | megtalálja |
+> | `gy` | **nem találja** | megtalálja | megtalálja |
+>
+> Windowson tehát gépelés közben az étel eltűnik, majd visszatér. Ugyanígy nem találja a `kovác` a *Kovács* nevet, a `köz` pedig a *község* szót, pedig ott a *z* és az *s* két külön betű: a .NET csak a betűk sorrendjét nézi, a szó jelentését nem.
+>
+> Androidon is bele lehet futni: ha a kis- és nagybetű is számít (`CurrentCulture`), ott is ugyanezek a keresések maradnak találat nélkül.
+>
+> - **Kereséshez** az `OrdinalIgnoreCase` való: karakterről karakterre hasonlít, nyelvi szabályok nélkül, minden platformon ugyanúgy.
+> - **Rendezéshez** a nyelvi szabály a jó, és az `OrderBy()` magától azt használja: magyar beállítással a *cukor* megelőzi a *csoki* szót, ahogy a szótárban.
+> - A `Contains()` paraméter nélkül is karakterenként hasonlít, a `StartsWith()`, az `EndsWith()` és a szöveget kereső `IndexOf()` viszont a nyelvi beállítás szerint, Windowson és Androidon is: magyar beállítással a `"meggyleves".StartsWith("meg")` értéke `false`. Ezeknél is írd ki a második paramétert.
+>
+> Angol beállítással minden változat ugyanazt adja, ezért ez a hiba könnyen rejtve marad, amíg az app magyar beállítású készülékre nem kerül. Magyar nyelvű Windowson egy konzolos programban is kipróbálhatod.
 
 **Ellenőrizd:**
 
@@ -2490,8 +2536,10 @@ A `Contains()` második paramétere miatt a keresés nem különbözteti meg a k
 | megnézed az azonos árú ételeket | az 1800 forintosak névsorban: *Somlói galuska*, *Túrógombóc* |
 | beírod: `leves` | négy találat (a keresés a névben keres) |
 | beírod: `LEVES` | ugyanaz a négy találat |
+| beírod: `gy` | egy találat: *Hideg meggyleves* |
 | törlöd a keresést; kategória: *Főétel* | öt találat |
 | bekapcsolod a *csak húsmentes* kapcsolót | két találat: *Grillezett padlizsán*, *Rántott sajt* (mindkettő 3600 Ft) |
+| az egyik találatra koppintasz | felugró üzenet az étel árával, ahogy eddig |
 | beírod: `xyz` | *Nincs a keresésnek megfelelő étel.*, alul: *Találat: 0 / 15* |
 
 **Képernyőkép:** a kész étlap az emulátoron: a teljes lista, keresés a `leves` szóra, és a *Főétel* kategória húsmentes tételei.
@@ -2614,9 +2662,9 @@ Preferences.Set(LastItemKey, $"legutóbb: {item}");
 ## Gyakorló feladatok
 
 1. **Osztálynévsor.** Egy `Entry` és egy gomb nevet vesz fel a listára; a lista mindig névsorban látszik. A lista alatt: hány név van, és melyik a leghosszabb.
-2. **Filmlista.** Készíts `Movie` osztályt (`Title`, `Year`, `Genre`, `Rating`). Tíz filmet vegyél fel a kódban, és jelenítsd meg sablonnal: bal oldalon a cím és alatta az év és a műfaj, jobb oldalon nagy betűvel az értékelés.
+2. **Filmlista.** Készíts `Movie` osztályt (`Title`, `Year`, `Genre`, `Rating`; az értékelés 1 és 10 közötti egész szám). Tíz filmet vegyél fel a kódban, és jelenítsd meg sablonnal: bal oldalon a cím és alatta az év és a műfaj, jobb oldalon nagy betűvel az értékelés.
 3. **Filmlista fájlból.** Az előző feladat adatai kerüljenek `movies.csv` fájlba (elválasztó: pontosvessző). Legyen keresés cím szerint, szűrés műfaj szerint, és rendezés értékelés szerint csökkenő sorrendben.
-4. **Jegyzetek.** Többsoros `Editor` mező és *Mentés* gomb: a jegyzet a lista elejére kerül a mentés időpontjával (`DateTime.Now`). A jegyzetek az app bezárása után is megmaradnak. A kijelölt jegyzet megerősítő kérdés után törölhető.
+4. **Jegyzetek.** Többsoros `Editor` mező és *Mentés* gomb: a jegyzet a lista elejére kerül a mentés időpontjával (`DateTime.Now`). A jegyzetek az app bezárása után is megmaradnak. A jegyzetben sortörés is lehet: ha a fájlban egy sor egy jegyzet, mentés előtt cseréld szóközre (`text.ReplaceLineEndings(" ")`). A kijelölt jegyzet megerősítő kérdés után törölhető.
 5. **Kérdés.** Miért nem lehet az app saját adatait a `Resources\Raw` mappába menteni? És miért nem jó ötlet a `C:\data` mappa?
 
 > **Vizsgaremekhez**
@@ -2669,7 +2717,7 @@ Ez a fejezet elvontabb az eddigieknél. Nem baj, ha elsőre nem áll össze mind
 > <Label FontSize="{Binding Value, Source={x:Reference sizeSlider}}" />
 > ```
 >
-> Ez azt jelenti: a felirat betűmérete legyen mindig annyi, amennyi az `sizeSlider` nevű vezérlő `Value` tulajdonsága. Az `{x:Reference sizeSlider}` egy másik vezérlőre hivatkozik az `x:Name` neve alapján.
+> Ez azt jelenti: a felirat betűmérete legyen mindig annyi, amennyi a `sizeSlider` nevű vezérlő `Value` tulajdonsága. Az `{x:Reference sizeSlider}` egy másik vezérlőre hivatkozik az `x:Name` neve alapján.
 >
 > Ha a csúszka elmozdul, a felirat **magától** frissül: nincs eseménykezelő, nincs `ValueChanged`.
 >
@@ -2706,7 +2754,7 @@ Ez a fejezet elvontabb az eddigieknél. Nem baj, ha elsőre nem áll össze mind
 </ContentPage>
 ```
 
-> **Figyelj a sorrendre:** a `Slider` elemnél a `Maximum` álljon a `Minimum` **előtt**. A csúszka alapértelmezett felső határa 1. Ha előbb a `Minimum="10"` beállítás fut le, egy pillanatra az alsó határ nagyobb, mint a felső, és ez hibát okozhat.
+> **Figyelj a sorrendre:** a `Slider` elemnél előbb a `Maximum`, aztán a `Minimum`, és a kettő után a `Value` álljon. A csúszka alapértelmezett felső határa 1: ha a `Minimum="10"` vagy a `Value="24"` fut le előbb, az érték egy pillanatra kívül esik a határokon. A MAUI mai változatai ezt helyrehozzák, a régebbiekben viszont hibát vagy rossz kezdőértéket okozhat.
 
 **Ellenőrizd:**
 
@@ -2742,13 +2790,13 @@ Ez a fejezet elvontabb az eddigieknél. Nem baj, ha elsőre nem áll össze mind
 > BindingContext = new FuelViewModel();
 > ```
 >
-> A gyökérelem `x:DataType="local:FuelViewModel"` attribútuma megmondja a fordítónak a ViewModel típusát, így az elgépelt tulajdonságnév már fordításkor kiderül.
+> A gyökérelem `x:DataType="local:FuelViewModel"` attribútuma megmondja a fordítónak a ViewModel típusát, így az elgépelt tulajdonságnévre már fordításkor figyelmeztet, vagy a 4.2 feladat tippjével hibát jelez.
 
 > **Új elem: `INotifyPropertyChanged`**
 >
-> Honnan tudja a képernyő, hogy a ViewModel egy tulajdonsága megváltozott? Onnan, hogy a ViewModel **szól neki**. A megállapodást egy **interface** írja le: az `INotifyPropertyChanged`.
+> Honnan tudja a képernyő, hogy a ViewModel egy tulajdonsága megváltozott? Onnan, hogy a ViewModel **szól neki**. A megállapodást egy **interfész** (interface) írja le: az `INotifyPropertyChanged`.
 >
-> Az **interface** szerződés: felsorolja, mit kell tudnia egy osztálynak, és az osztály vállalja, hogy tudja. Az osztály neve után, kettőspont mögött áll: `class FuelViewModel : INotifyPropertyChanged`. Ez az interface egyetlen dolgot kér: legyen az osztályban egy `PropertyChanged` nevű esemény.
+> Az **interfész** szerződés: felsorolja, mit kell tudnia egy osztálynak, és az osztály vállalja, hogy tudja. Az osztály neve után, kettőspont mögött áll: `class FuelViewModel : INotifyPropertyChanged`. Ez az interfész egyetlen dolgot kér: legyen az osztályban egy `PropertyChanged` nevű esemény.
 >
 > A képernyő feliratkozik erre az eseményre. Amikor a ViewModel kiváltja, és megmondja a megváltozott tulajdonság nevét, a képernyő újra kiolvassa azt a tulajdonságot.
 
@@ -3213,9 +3261,9 @@ A jelölőnégyzet kétirányú kötése a teendő `IsDone` tulajdonságába ír
 
 ## Gyakorló feladatok
 
-1. **Színkeverő.** Három csúszka (piros, zöld, kék, 0–255) és egy nagy színes négyzet (`BoxView`). A ViewModel három számot tárol, és van egy `Color` típusú, csak olvasható tulajdonsága: `Color.FromRgb(red, green, blue)`. A négyzet `Color` tulajdonsága ehhez van kötve.
-2. **Pizzarendelés ViewModellel.** Írd át a 2.5 feladatot: a méret, a feltét, a kiszállítás és a darabszám a ViewModel tulajdonságai, a végösszeg csak olvasható tulajdonság, a rendelés parancs, amely csak akkor hajtható végre, ha van méret kiválasztva.
-3. **Szavazás.** Három jelölt neve mellett egy-egy *Szavazok* gomb, ugyanazzal a paranccsal, a jelölt sorszámát átadó `CommandParameter` értékkel. Alul az állás és az, hogy ki vezet.
+1. **Színkeverő.** Három csúszka (piros, zöld, kék, 0–255) és egy nagy színes négyzet (`BoxView`). A ViewModel három egész számot (`int`) tárol, és van egy `Color` típusú, csak olvasható tulajdonsága: `Color.FromRgb(red, green, blue)`. A négyzet `Color` tulajdonsága ehhez van kötve. Az `int` itt számít: három `double` értéknél a `FromRgb()` 0 és 1 közötti számokat vár, vagyis már az 1 is teljes színerőt jelentene.
+2. **Pizzarendelés ViewModellel.** Írd át a 2.5 feladatot: a méret, a feltét, a kiszállítás és a darabszám a ViewModel tulajdonságai, a végösszeg csak olvasható tulajdonság, a rendelés parancs, amely csak akkor hajtható végre, ha van méret kiválasztva. A ViewModel nem ismeri az oldalt, ezért az összegzés felugró üzenet helyett egy kötött feliratban jelenjen meg.
+3. **Szavazás.** Három jelölt neve mellett egy-egy *Szavazok* gomb, ugyanazzal a paranccsal, a jelölt sorszámát átadó `CommandParameter` értékkel. Alul az állás és az, hogy ki vezet, vagy hogy holtverseny van az élen.
 4. **Kérdések.** (a) Miért nem frissül a képernyő, ha a ViewModel tulajdonsága megváltozik, de a `set` ág nem hívja az `OnPropertyChanged()` metódust? (b) Miért nem kell `x:Name` a vezérlőknek az MVVM-es képernyőkön? (c) Mi a különbség az egyirányú és a kétirányú kötés között? Mondj mindkettőre egy-egy példát ebből a fejezetből.
 
 > **Vizsgaremekhez**
@@ -3502,14 +3550,14 @@ A `StatsPage.xaml` három felirat és egy egyszerű lista a műfajoknak:
    moviesCollectionView.ItemsSource = MovieStore.Movies;
    ```
 
-2. A `StatsPage` oldalon a számolás az `OnAppearing()` metódusba kerül. A LINQ-kifejezések ismerősek: átlag, legnagyobb elem, csoportosítás.
+2. A `StatsPage` oldalon a számolás az `OnAppearing()` metódusba kerül. A LINQ-kifejezések ismerősek: átlag, legnagyobb elem, csoportosítás. A fájl elejére kell: `using System.Collections.ObjectModel;`
 
 ```csharp
 protected override void OnAppearing()
 {
     base.OnAppearing();
 
-    var movies = MovieStore.Movies;
+    ObservableCollection<Movie> movies = MovieStore.Movies;
 
     countLabel.Text = $"{movies.Count} film a polcon";
 
@@ -3590,7 +3638,7 @@ Az átlagban a tizedesjel itt is a telefon nyelvétől függ (5.2 feladat).
 >
 > A részletek oldalnak tudnia kell, **melyik** filmet mutassa. A `GoToAsync()` második paramétere egy `Dictionary<string, object>`: kulcs–érték párok gyűjteménye, ahol a kulcs egy általad választott név, az érték pedig bármilyen objektum.
 >
-> A fogadó oldal úgy veszi át, hogy megvalósítja az `IQueryAttributable` **interface**-t. Az interface-t az 5.2 feladatból ismered: szerződés, amely felsorolja, mit kell tudnia az osztálynak. Az osztály fejében a `ContentPage` után, vesszővel írod ki, és a szerződésben szereplő metódust meg kell írnod. Itt egyetlen metódus van, az `ApplyQueryAttributes()`: ezt hívja meg a keretrendszer az átadott adatokkal, közvetlenül a navigáció után.
+> A fogadó oldal úgy veszi át, hogy megvalósítja az `IQueryAttributable` **interfészt**. Az interfészt az 5.2 feladatból ismered: szerződés, amely felsorolja, mit kell tudnia az osztálynak. Az osztály fejében a `ContentPage` után, vesszővel írod ki, és a szerződésben szereplő metódust meg kell írnod. Itt egyetlen metódus van, az `ApplyQueryAttributes()`: ezt hívja meg a keretrendszer az átadott adatokkal, közvetlenül a navigáció után.
 >
 > A szótárból a kulccsal veszed ki az értéket. Mivel az érték típusa `object`, vissza kell alakítanod: `(Movie)query["Movie"]`.
 >
@@ -3662,7 +3710,7 @@ private async void OnMoviesSelectionChanged(object? sender, SelectionChangedEven
 
    Miért kell a `moviesCollectionView.SelectedItem = null;` sor? Ha a kijelölés megmaradna, visszalépés után ugyanarra a filmre koppintva nem történne semmi, mert a kijelölés nem változna. A sor maga is kiváltja az eseményt, ezért kell elé a `null` vizsgálat.
 
-4. A részletek oldal megvalósítja az interface-t, és az átvett film adatait kiírja. A filmet adattagban is megjegyzi, mert a törléshez kelleni fog:
+4. A részletek oldal megvalósítja az interfészt, és az átvett film adatait kiírja. A filmet adattagban is megjegyzi, mert a törléshez kelleni fog:
 
 ```csharp
 public partial class MovieDetailsPage : ContentPage, IQueryAttributable
@@ -3743,9 +3791,18 @@ private async void OnDeleteClicked(object? sender, EventArgs e)
 
 > **Új elem: modális oldal**
 >
-> Az űrlap nem egy újabb állomás az appban, hanem egy **kérdés**, amelyre a felhasználó vagy válaszol (*Mentés*), vagy nem (*Mégse*). Az ilyen oldal **modális** (modal): eltakarja az egész képernyőt, nincs címsora, nincs *vissza* nyila, a fülsor sem látszik. Csak a saját gombjaival lehet elhagyni.
+> Az űrlap nem egy újabb állomás az appban, hanem egy **kérdés**, amelyre a felhasználó vagy válaszol (*Mentés*), vagy nem (*Mégse*). Az ilyen oldal **modális** (modal): eltakarja az egész képernyőt, nincs címsora, nincs *vissza* nyila, a fülsor sem látszik. A saját gombjaival lehet elhagyni, Androidon pedig a rendszer *vissza* gombjával vagy mozdulatával is: ez ugyanúgy bezárja, mint a *Mégse*.
 >
 > Modálissá egyetlen tulajdonság teszi az oldalt, a gyökérelemben: `Shell.PresentationMode="Modal"`. A navigáció ugyanaz, mint eddig: útvonal regisztrálása, `GoToAsync()`, bezárás a `".."` útvonallal.
+>
+> Az űrlapnál ez így jó. Ha egy oldalról nem szabad visszalépni (például bejelentkezés), az oldal osztályában írd felül az `OnBackButtonPressed()` metódust. A `true` azt jelenti: a gombnyomást elintéztük, a rendszernek nincs vele dolga.
+>
+> ```csharp
+> protected override bool OnBackButtonPressed()
+> {
+>     return true;
+> }
+> ```
 >
 > **WinFormsban:** ugyanez volt a különbség a `Show()` és a `ShowDialog()` között.
 
@@ -3898,6 +3955,7 @@ private async void OnCancelClicked(object? sender, EventArgs e)
 |---|---|
 | a címsorban: *Új film* | megnyílik az űrlap, címsor és fülsor nélkül |
 | *Mégse* | az űrlap bezárul, a lista nem változik |
+| újra *Új film*, majd az emulátor *vissza* gombja | az űrlap ugyanúgy bezárul, a lista nem változik (nyitott billentyűzetnél az első *vissza* csak a billentyűzetet zárja be) |
 | üres űrlapon: *Mentés* | üzenet: *A cím nem lehet üres.*; az űrlap nyitva marad |
 | cím: `Mephisto`, év: `1800`, *Mentés* | üzenet: *Az évszám nem megfelelő.* |
 | az évet `1981`-re javítod, *Mentés* | üzenet: *Válassz műfajt!* |
@@ -3923,14 +3981,14 @@ private async void OnCancelClicked(object? sender, EventArgs e)
 
 ## Gyakorló feladatok
 
-1. **Receptfüzet.** Két fül: *Receptek* és *Kedvencek*. A receptek adatfájlból jönnek (`Resources\Raw`, 4.3 feladat): név, elkészítési idő, hozzávalók. A listából a részletek oldal nyílik, ahol egy `Switch` jelöli kedvencnek a receptet. A *Kedvencek* fül csak a megjelölteket mutatja. Gondold végig: hol tárolod, mi kedvenc, és mikor frissül a második fül?
-2. **Kvíz.** Kezdőoldal egy *Indítás* gombbal; kérdésoldal négy válaszgombbal, amely tíz kérdésen megy végig; eredményoldal a pontszámmal és egy *Újra* gombbal. A kérdésoldalról ne lehessen visszalépni: legyen modális. A pontszámot add át az eredményoldalnak.
+1. **Receptfüzet.** Két fül: *Receptek* és *Kedvencek*. A receptek adatfájlból jönnek (`Resources\Raw`, 4.3 feladat): név, elkészítési idő, hozzávalók (az elválasztó pontosvessző legyen, mert a hozzávalók között vessző áll). A listából a részletek oldal nyílik, ahol egy `Switch` jelöli kedvencnek a receptet. A *Kedvencek* fül csak a megjelölteket mutatja. Gondold végig: hol tárolod, mi kedvenc, és mikor frissül a második fül?
+2. **Kvíz.** Kezdőoldal egy *Indítás* gombbal; kérdésoldal négy válaszgombbal, amely tíz kérdésen megy végig; eredményoldal a pontszámmal és egy *Újra* gombbal. A kérdésoldalról ne lehessen visszalépni: legyen modális, és a *vissza* gomb se zárja be (6.4 feladat). A pontszámot add át az eredményoldalnak. Az utolsó válasz után előbb zárd be a kérdésoldalt (`..`), és csak utána nyisd meg az eredményoldalt: különben az eredményről visszalépve a már befejezett kérdésekhez jutsz.
 3. **Kiadásnapló.** A lista a kiadásokat mutatja (dátum, megnevezés, összeg, kategória), a címsor gombja űrlapot nyit, a második fül kategóriánként összesít. Minden megmarad az app bezárása után is.
 4. **Kérdések.** (a) Mi a különbség a `TabBar` egyik füle és egy regisztrált útvonalú oldal között? (b) Miért az `OnAppearing()` metódusban számol a statisztika, és nem a konstruktorban? (c) Mikor érdemes egy oldalt modálissá tenni? (d) Miért nem kell a filmek listáját frissíteni törlés vagy felvétel után?
 
 > **Vizsgaremekhez**
 >
-> A mobil kliens jellemzően így áll össze: bejelentkezés (modális oldal), utána fülek a fő funkcióknak, a listákból részletek oldal nyílik. Ezzel a szakmai tanterv ajánlása is teljesül, amely legalább három különböző képernyőből álló mobilalkalmazást vár. Rajzoljátok le a képernyőket és a köztük lévő nyilakat papíron, mielőtt kódolni kezdtek: ez a **képernyőtérkép** a dokumentációba is bekerülhet.
+> A mobil kliens jellemzően így áll össze: bejelentkezés (modális oldal, amelyet a *vissza* gomb sem zár be), utána fülek a fő funkcióknak, a listákból részletek oldal nyílik. Ezzel a szakmai tanterv ajánlása is teljesül, amely legalább három különböző képernyőből álló mobilalkalmazást vár. Rajzoljátok le a képernyőket és a köztük lévő nyilakat papíron, mielőtt kódolni kezdtek: ez a **képernyőtérkép** a dokumentációba is bekerülhet.
 
 ---
 
@@ -4094,7 +4152,7 @@ Az első esetben a felirat azért nem jelenik meg, mert a képernyőt ugyanaz a 
 > - A metódus névtere: `using System.Net.Http.Json;`
 > - A `HttpClient` objektumból **egy** kell az egész appnak: `static` adattagként hozd létre, ne kérésenként.
 > - A JSON neveit a tulajdonságok nevével párosítja, a kis- és nagybetű nem számít: a `"current"` értéke a `Current` tulajdonságba kerül. Ami a JSON-ban benne van, de az osztályodban nincs, azt kihagyja: elég azokat a tulajdonságokat felvenned, amelyekre szükséged van.
-> - Ha a JSON neve nem lehet C# név (például aláhúzás és szám van benne), a tulajdonság fölé írt `[JsonPropertyName("…")]` **attribútum** (attribute) mondja meg, melyik névhez tartozik.
+> - Ha a JSON neve eltér attól, ahogyan a tulajdonságot elneveznéd (például `temperature_2m`), a tulajdonság fölé írt `[JsonPropertyName("…")]` **attribútum** (attribute) mondja meg, melyik névhez tartozik.
 
 **Az adatforrás:** az [Open-Meteo](https://open-meteo.com/) ingyenes időjárás-szolgáltatás, regisztráció és kulcs nélkül használható (nem üzleti célra). Nyisd meg ezt a címet a böngészőben:
 
@@ -4556,7 +4614,7 @@ private void Show(WeatherResponse weather)
 | várost váltasz | a felső rész és a lista is frissül |
 | lehúzod a listát | megjelenik a frissítés jelzése, majd eltűnik |
 | a címsorban: *Frissítés* | rövid ideig forog a jelzés, az adatok frissülnek |
-| a `OnRefreshing` metódusból kitörlöd az `IsRefreshing = false;` sort, és lehúzod a listát | a jelzés nem tűnik el (írd vissza a sort) |
+| az `OnRefreshing` metódusból kitörlöd az `IsRefreshing = false;` sort, és lehúzod a listát | a jelzés nem tűnik el (írd vissza a sort) |
 
 **Továbbfejlesztési lehetőségek:**
 
@@ -4983,7 +5041,7 @@ public static async Task<string> AddAsync(Trail trail)
 }
 ```
 
-6. A `TrailsPage` konstruktora feltölti a tájegységek listáját (`minden tájegység`, `Mátra`, `Bükk`, `Pilis`). A `SelectedIndexChanged` eseményre a XAML iratkozik fel, az eseménykezelő a `LoadAsync()` metódust hívja. Az `OnAppearing()` az első megjelenéskor kiválasztja az első tájegységet: ez kiváltja az eseményt, tehát a betöltést is, ezért itt `return` következik, különben a lista kétszer töltődne be. A későbbi megjelenéseknél már van kiválasztott elem, ilyenkor az `OnAppearing()` maga tölt újra, így a másik fülön felvett túra is megjelenik:
+6. A `TrailsPage` konstruktora feltölti a tájegységek listáját (`minden tájegység`, `Mátra`, `Bükk`, `Pilis`). A `SelectedIndexChanged` eseményre a XAML iratkozik fel, az eseménykezelő a `LoadAsync()` metódust hívja. Az `OnAppearing()` az első megjelenéskor kiválasztja az első tájegységet: ez kiváltja az eseményt, tehát a betöltést is, ezért itt `return` következik, különben a lista kétszer töltődne be. A későbbi megjelenéseknél már van kiválasztott elem, ilyenkor az `OnAppearing()` maga tölt újra, így a másik fülön felvett túra is megjelenik. A betöltés ugyanazokat a kivételeket kapja el, mint a 7.4 feladatban; a fájl elejére kell: `using System.Net;` és `using System.Text.Json;`.
 
 ```csharp
 protected override async void OnAppearing()
@@ -5036,6 +5094,10 @@ private async Task LoadAsync()
     catch (TaskCanceledException)
     {
         statusLabel.Text = "A szerver nem válaszolt időben.";
+    }
+    catch (JsonException)
+    {
+        statusLabel.Text = "A szerver válasza nem értelmezhető.";
     }
 }
 ```
@@ -5092,6 +5154,10 @@ private async void OnSendClicked(object? sender, EventArgs e)
     {
         await DisplayAlertAsync("Hiba", "A szerver nem válaszolt időben.", "Rendben");
     }
+    catch (JsonException)
+    {
+        await DisplayAlertAsync("Hiba", "A szerver válasza nem értelmezhető.", "Rendben");
+    }
     finally
     {
         sendButton.IsEnabled = true;
@@ -5129,7 +5195,7 @@ private async void OnSendClicked(object? sender, EventArgs e)
 ## Gyakorló feladatok
 
 1. **Árfolyam.** Keress egy ingyenes, kulcs nélküli árfolyam-szolgáltatást, nézd meg a válaszát a böngészőben, és írj hozzá osztályokat. Az app egy forintösszeget vált át a kiválasztott pénznemre. Az utolsó letöltött árfolyamot mentsd, és net nélkül azzal számolj.
-2. **Időjárás ViewModellel.** Írd át a 7.4 feladat appját az 05. fejezet mintájára: a hőmérséklet, a leírás, az állapotsor és a napok listája a ViewModel tulajdonságai, a frissítés parancs. A `RefreshView` elemnek `Command` és `IsRefreshing` tulajdonsága is köthető.
+2. **Időjárás ViewModellel.** Írd át a 7.4 feladat appját az 05. fejezet mintájára: a hőmérséklet, a leírás, az állapotsor és a napok listája a ViewModel tulajdonságai, a frissítés parancs (a `Command` `void` metódust vár, ezért itt egy `async void Refresh()` hívja meg a `LoadAsync()` metódust). A `RefreshView` elemnek `Command` és `IsRefreshing` tulajdonsága is köthető. Az `IsRefreshing` értékét a ViewModel csak `false` értékre állítsa vissza, amikor kész: ha ő állítja `true` értékre, azzal is elindítja a parancsot, és az app kétszer tölt.
 3. **Túranapló.** A 7.5 feladat appját bővítsd egy harmadik füllel: *Teljesítve*. A felhasználó a listából megjelölheti, melyik túrát járta már be; ezt az app a telefonon tárolja (nem a szerveren), és összesíti a megtett kilométereket.
 4. **Kérdések.** (a) Miért nem szabad a hálózati kérést `await` nélkül, a felület szálát megállítva megvárni? (b) Mi a különbség a `Task` és a `Task<string>` között? (c) Miért `10.0.2.2` a géped címe az emulátorból, és miért nem jó ez valódi telefonon? (d) Mit tesz az app, ha a szerver `400` kóddal válaszol egy `POST` kérésre, és honnan tudja, mi volt a baj? (e) Miért nem elég a `Connectivity` vizsgálata a `try`–`catch` helyett?
 
@@ -5362,7 +5428,7 @@ A parancs részei: a `-keystore` a fájl neve, az `-alias` a kulcs neve a tárba
        -p:AndroidSigningStorePass=JELSZO
    ```
 
-3. Várj. A Release fordítás **több perc** (a Filmpolc egy átlagos gépen 5–6 perc): a fordító az egész appot gépi kódra fordítja.
+3. Várj. A Release fordítás **több perc** (a Filmpolc egy átlagos gépen 5–6 perc): a fordító kihagyja a csomagból a nem használt kódot, és az app egy részét előre gépi kódra fordítja, hogy gyorsabban induljon.
 4. A kész fájlok a `bin\Release\net10.0-android\publish` mappába kerülnek:
 
    | Fájl | Mi ez? |
@@ -5433,6 +5499,8 @@ A parancsba írt jelszó ott marad a terminál előzményei között. Saját gé
 1. Juttasd el az APK-t a telefonra: USB-kábelen átmásolva, felhőtárhelyről letöltve vagy magadnak e-mailben elküldve.
 2. A telefonon koppints a fájlra. Az Android megkérdezi, engedélyezed-e az *ismeretlen forrásból* származó appok telepítését annak a programnak, amelyből a fájlt megnyitottad (például a fájlkezelőnek). Engedélyezd, és telepítsd.
 3. A telefon figyelmeztethet, hogy az appot nem ismeri (*Play Protect*). Saját appnál ez rendben van: *Telepítés mindenképp*.
+
+> **Változás 2027-ben: fejlesztői ellenőrzés (developer verification).** A Google bejelentése szerint 2027-ben világszerte bevezetik, hogy a Google által hitelesített Android-telefonokra alapesetben csak **igazolt fejlesztő** appja települ, akkor is, ha nem az áruházból származik. A nem igazolt fejlesztő APK-ja ezután `adb`-vel, vagy a telefonon egyszer elvégzett, haladóknak szánt beállítás után telepíthető. Diákoknak ingyenes, korlátozott számú készülékre szóló fiók jár. A részletek még változhatnak, kiadás előtt nézd meg az aktuális szabályt: [Android developer verification](https://support.google.com/android-developer-console/answer/16561738).
 
 **Működés: frissítés**
 
@@ -5550,9 +5618,9 @@ A fejezet második fele arról szól, amiért a .NET MAUI létezik: **ugyanaz a 
 > | **Hogyan éri el az oldal az adattárat?** | `static` osztály, a nevével: `MovieStore.Movies` | megkapja a konstruktorában (9.2 feladat) |
 > | **Kap-e nevet a vezérlő?** | igen, ha a kód hivatkozik rá | ritkán: a kötéshez nem kell név |
 >
-> **Miért éri meg?** Egy háromoldalas appot code-behind fájlokkal is jól meg lehet írni, a Filmpolc ilyen volt. A szakmában mégis ez a felépítés (MVVM, 5.2 feladat) a megszokott, három okból:
+> **Miért éri meg?** Egy háromoldalas appot code-behind fájlokkal is jól meg lehet írni, a Filmpolc ilyen volt. A szakmában mégis ez a felépítés (MVVM, 5.4 feladat) a megszokott, három okból:
 >
-> - **Tesztelhető.** A ViewModel közönséges C# osztály, nem tud a képernyőről. Kipróbálható emulátor nélkül is: létrehozod, beállítod a tulajdonságát, meghívod a parancsát, megnézed az eredményt. Egy code-behind fájllal ezt nem lehet megtenni.
+> - **Tesztelhető.** A ViewModel közönséges C# osztály, nem tud a képernyőről. Az 5.3 feladat számlálója emulátor nélkül is kipróbálható: létrehozod, meghívod a parancsát, megnézed az eredményt. Egy code-behind fájllal ezt nem lehet megtenni. Ahol a ViewModel a `Shell.Current` vagy a `FileSystem` szolgáltatását is használja (ebben az appban ilyen lesz), ott még egy lépés kell: ezek csak futó appban működnek, ezért a teszthez interfész mögé kerülnek (C.2).
 > - **Szétválik a munka.** A megjelenés a XAML-ben van, a működés a ViewModelben. Ha a felületet átrendezed, a logikához nem kell nyúlnod, és fordítva. Csapatban ketten dolgozhatnak ugyanazon az oldalon.
 > - **Nagyban is áttekinthető.** Egy tízoldalas appban a code-behind fájlok több száz sorosra nőnek, és keveredik bennük a megjelenés, az adatkezelés és a hálózat. Itt mindennek megvan a helye.
 >
@@ -5650,7 +5718,7 @@ A fejezet második fele arról szól, amiért a .NET MAUI létezik: **ugyanaz a 
 > public partial string FilterText { get; set; } = "";
 > ```
 >
-> - A szögletes zárójelben álló szó **attribútum**: megjegyzés a fordítónak arról, ami alatta áll. (A `[JsonPropertyName]` attribútummal a 7.3 feladatban találkoztál.)
+> - A szögletes zárójelben álló szó **attribútum**: megjegyzés a fordítónak arról, ami alatta áll. (A `[JsonPropertyName]` attribútummal a 7.2 feladatban találkoztál.)
 > - A `partial` szó azt jelenti: a tulajdonság törzse **máshol** van megírva. A csomag a fordítás közben létrehoz egy fájlt, amelyben ott a `get`, a `set` és az értesítés. Ezért az osztály elé is kell a `partial` szó. Az ilyen kódot író eszköz neve **forrásgenerátor** (source generator).
 > - A `[RelayCommand]` a metódus nevéből képezi a parancs nevét: az `Open()` vagy `OpenAsync()` metódusból `OpenCommand` lesz. A XAML-ben ugyanúgy kötöd, mint eddig.
 > - Ha a tulajdonság változásakor tenned is kell valamit, írj egy `partial void On…Changed()` metódust: a `FilterText` változásakor az `OnFilterTextChanged()` fut le.
@@ -5690,7 +5758,7 @@ A fejezet második fele arról szól, amiért a .NET MAUI létezik: **ugyanaz a 
 ]
 ```
 
-A teljes fájl a jegyzet `data` mappájában van, de a saját környéked csúcsaival bővítheted. A koordináták közelítők.
+A teljes fájl a jegyzet [kiadási oldaláról](https://github.com/JuhaszZoltan/DotNetMaui2026/releases/latest) letölthető zip fájl `data` mappájában van, de a saját környéked csúcsaival bővítheted. A koordináták közelítők.
 
 **Felület:** a `DestinationsPage.xaml` kereső és lista. Egy úti cél egy lekerekített keretű kártya (`Border`, 3.1 feladat). A gyökérelemben az `x:DataType` megadja, melyik ViewModel tulajdonságaira hivatkoznak a kötések (5.2 feladat); egyik vezérlőnek sincs neve, mert a kód nem hivatkozik rájuk. A `Grid` első sorai és a kis felirat egyelőre egyszerűbbek lehetnek: a `Padding` legyen `12`, a felirat szövege *Koppints egy úti célra!*. A 9.5 feladatban kapják meg a végső alakjukat.
 
@@ -5825,7 +5893,7 @@ public partial List<Destination> Destinations { get; set; } = new();
 public partial string FilterText { get; set; } = "";
 ```
 
-5. A betöltést az oldal kéri majd, amikor megjelenik. A szűrés a 4.4 feladatból ismerős; az eredmény a `Destinations` tulajdonságba kerül, és mivel az értesít, a lista magától frissül. A kereső minden leütése átírja a `FilterText` tulajdonságot, ezért az `OnFilterTextChanged()` metódus újraszűr:
+5. A betöltést az oldal kéri majd, amikor megjelenik. A szűrés a 4.4 feladatból ismerős, az `OrdinalIgnoreCase` is a magyar kettős betűk miatt áll ott; az eredmény a `Destinations` tulajdonságba kerül, és mivel az értesít, a lista magától frissül. A kereső minden leütése átírja a `FilterText` tulajdonságot, ezért az `OnFilterTextChanged()` metódus újraszűr:
 
 ```csharp
 public async Task LoadAsync()
@@ -5844,8 +5912,8 @@ private void ApplyFilter()
     string text = (FilterText ?? "").Trim();
 
     Destinations = store.Destinations
-        .Where(d => d.Name.Contains(text, StringComparison.CurrentCultureIgnoreCase)
-                 || d.Region.Contains(text, StringComparison.CurrentCultureIgnoreCase))
+        .Where(d => d.Name.Contains(text, StringComparison.OrdinalIgnoreCase)
+                 || d.Region.Contains(text, StringComparison.OrdinalIgnoreCase))
         .OrderByDescending(d => d.Elevation)
         .ToList();
 }
@@ -6693,7 +6761,7 @@ private void OnPageSizeChanged(object? sender, EventArgs e)
 ## Gyakorló feladatok
 
 1. **Saját téma.** Készítsd el a Kirándulástervező mintájára a saját appodat más adatokkal: várak, múzeumok, strandok, éttermek. Az adatfájlt te írod meg, legalább tíz elemmel.
-2. **Filmpolc ViewModellel.** Írd át a Filmpolc (06. fejezet) *Statisztika* és *Új film* oldalát ennek a fejezetnek a mintájára: ViewModel a CommunityToolkit.Mvvm csomaggal, a `MovieStore` pedig regisztrált, nem `static` osztály. Mi maradt a két code-behind fájlban?
+2. **Filmpolc ViewModellel.** Írd át a Filmpolc (06. fejezet) *Statisztika* és *Új film* oldalát ennek a fejezetnek a mintájára: ViewModel a CommunityToolkit.Mvvm csomaggal, a `MovieStore` pedig regisztrált, nem `static` osztály. A másik két oldal is ezt használja: a konstruktorában kapja meg. Mi maradt a két code-behind fájlban?
 3. **Harmadik platform.** Nézz utána, mi kellene ahhoz, hogy ugyanez az app iPhone-on is fusson. Mit kellene a kódon változtatni, és milyen eszközök kellenének hozzá?
 4. **Kérdések.** (a) Mit jelent az, hogy „egy kódbázis”? Mi az, ami a projektben mégis platformonként külön van? (b) Miért jobb az oszlopok számát az oldal szélességéből számolni, mint a platform nevéből? (c) Hol tárolja az app a terveket Androidon és Windowson, és miért nem látja egyik a másikét? (d) Mi a különbség a Windows-kiadás két változata között, és mikor melyiket választanád? (e) Mit ír meg helyetted az `[ObservableProperty]` és a `[RelayCommand]` attribútum? (f) Mi a különbség az `AddSingleton` és az `AddTransient` között, és miért `AddSingleton` a `TripStore`? (g) Miért maradt a `SizeChanged` eseménykezelő a code-behind fájlban?
 
@@ -6772,7 +6840,7 @@ Ez a függelék egy helyre gyűjti, minek mi a megfelelője. Nem tananyag, hanem
 | `Click` | `Clicked` | |
 | `TextChanged`, `CheckedChanged`, `ValueChanged` | ugyanez; `Switch` esetén `Toggled` | a XAML-ben az elem utolsó attribútuma legyen (2.4) |
 | `SelectedIndexChanged` | `Picker`: ugyanez; `CollectionView`: `SelectionChanged` | |
-| `Load` | a konstruktor, vagy az `OnAppearing()` metódus | 6.2 |
+| `Load` | a konstruktor, vagy az `OnAppearing()` metódus (ez minden megjelenéskor lefut) | 4.3, 6.2 |
 | `FormClosing` | az `OnDisappearing()` metódus | |
 
 ## A.4 Fogalmak
@@ -6785,7 +6853,7 @@ Ez a függelék egy helyre gyűjti, minek mi a megfelelője. Nem tananyag, hanem
 | `ShowDialog()` | modális oldal | 6.4 |
 | adat átadása konstruktorban | navigációs paraméter, `IQueryAttributable` | 6.3 |
 | a vezérlőt a kód írja át | ugyanígy megy; de a **data binding** a szokásos út | 05. fejezet |
-| a kód a `Form` osztályban | **MVVM**: a logika a ViewModel osztályban | 5.2, 09. fejezet |
+| a kód a `Form` osztályban | **MVVM**: a logika a ViewModel osztályban | 5.4, 09. fejezet |
 | eseménykezelő a gombhoz (`Click`) | eseménykezelő (`Clicked`) vagy **parancs** (`Command`) | 2.2, 5.3 |
 | közös adat `static` osztályban | `static` osztály, vagy regisztrált osztály **dependency injection** útján | 6.2, 9.2 |
 | egy felbontás, egér és billentyűzet | sokféle képernyő, ujj; az elrendezésnek alkalmazkodnia kell | 9.5 |
@@ -6815,6 +6883,7 @@ A leggyakoribb hibák, amelyekkel fejlesztés közben találkozhatsz. Előbb min
 |---|---|---|
 | nincs **.NET MAUI App** sablon | hiányzik a workload | 1.1 feladat: *Visual Studio Installer → Modify* |
 | a futtatás gombja mellett nincs emulátor | még nincs virtuális készülék | *Tools → Android → Android Device Manager → New* |
+| az új virtuális készülék hibát jelez (*Invalid system image*, *system image is incomplete*) | a kiválasztott Android-verzió rendszerképe nem települt, mert például a telepített emulátor régi hozzá | hozz létre másik készüléket, az **OS** listában **API 36**-tal; ha azzal is hibázik: *Tools → Android → Android SDK Manager*, és telepítsd az API 36 rendszerképét |
 | az SDK vagy az emulátor telepítése jogosultsági hibával megáll | a Visual Studio az Android SDK-t a `Program Files` alá teszi, amely csak rendszergazdaként írható | indítsd a Visual Studiót rendszergazdaként, vagy szólj az oktatódnak |
 | az emulátor nagyon lassú, vagy el sem indul | nincs hardveres gyorsítás | 1.1 feladat: *Windows Hypervisor Platform* bekapcsolása, újraindítás |
 | az emulátor elindul, de az app nem jelenik meg rajta | az emulátor még nem töltött be teljesen | várd meg a kezdőképernyőt, és futtasd újra |
@@ -6834,7 +6903,7 @@ A leggyakoribb hibák, amelyekkel fejlesztés közben találkozhatsz. Előbb min
 | *The property 'Text' is set more than once*, lezáratlan elem, hiányzó idézőjel | XML-hiba | 2.1 feladat: minden elemet le kell zárni, minden érték idézőjelben áll |
 | az app indulás után azonnal bezárul | kivétel a konstruktorban vagy a XAML betöltésekor | futtasd hibakeresővel (F5): megáll a hibás sornál |
 | egy `ValueChanged` vagy `TextChanged` eseménykezelő már induláskor lefut, pedig a felhasználó semmihez nem nyúlt (régebbi MAUI-változatban `NullReferenceException`) | az esemény attribútuma megelőzi azt az attribútumot, amely az értéket beállítja (`Value`, `Text`, `IsChecked`) | az esemény legyen az elem utolsó attribútuma (2.4 feladat) |
-| a `Slider` hibát dob vagy rossz értékről indul | a `Minimum` előbb áll, mint a `Maximum` | előbb a `Maximum` (5.1 feladat) |
+| a `Slider` rossz értékről indul (régebbi MAUI-változatban hibát is dobhat) | a `Minimum` vagy a `Value` előbb áll, mint a `Maximum` | sorrend: `Maximum`, `Minimum`, `Value` (5.1 feladat) |
 | a Hot Reload nem veszi át a változást | csak a XAML változásait követi | C# változás után állítsd le és futtasd újra |
 
 ## B.3 Listák és adatkötés
@@ -6846,7 +6915,7 @@ A leggyakoribb hibák, amelyekkel fejlesztés közben találkozhatsz. Előbb min
 | a `CollectionView` üres, vagy nem görget | `VerticalStackLayout` vagy `ScrollView` belsejében van | tedd `Grid` csillagos sorába (4.1 feladat) |
 | új elem nem jelenik meg a listában | az `ItemsSource` sima `List<T>` | `ObservableCollection<T>` kell (4.1 feladat) |
 | a listában az osztály neve látszik (`MenuCard.Dish`) | nincs sablon | `ItemTemplate` (4.2 feladat), vagy `ToString()` |
-| a `{Binding …}` nem ír ki semmit | elírt tulajdonságnév; hiányzó `BindingContext`; adattag (field) tulajdonság helyett | `x:DataType` megadásával a fordító jelzi az elírást (4.2 feladat) |
+| a `{Binding …}` nem ír ki semmit | elírt tulajdonságnév; hiányzó `BindingContext`; adattag (field) tulajdonság helyett | `x:DataType` megadásával a fordító figyelmeztet az elírásra: *MAUIG2045* (4.2 feladat) |
 | a felirat nem frissül, amikor a tulajdonság változik | a `set` ág nem hívja az `OnPropertyChanged()` metódust | 5.2 feladat |
 | a gomb parancsa nem fut le | a `Command` kötés neve nem egyezik a ViewModel tulajdonságával | ellenőrizd a nevet; a végén `Command` áll |
 
@@ -7007,6 +7076,6 @@ Jelszót és bejelentkezési tokent ne ide tegyél: arra a `SecureStorage` való
 
 **Kész vezérlők és segédek.** A `CommunityToolkit.Maui` csomag olyan elemeket ad, amelyek az alap MAUI-ból hiányoznak: felugró értesítés (toast), haladó animációk, validáló viselkedések.
 
-**Tesztelés.** A ViewModel közönséges C# osztály, ezért xUnit-teszt írható hozzá képernyő nélkül: létrehozod, meghívod a parancsát, ellenőrzöd a tulajdonságait. Ez az egyik fő oka annak, hogy az iparban az MVVM a megszokott felépítés.
+**Tesztelés.** A ViewModel közönséges C# osztály, ezért xUnit-teszt írható hozzá képernyő nélkül: létrehozod, meghívod a parancsát, ellenőrzöd a tulajdonságait. Az 5. fejezet ViewModeljeinél ez azonnal megy. A 9. fejezetben a navigáció (`Shell.Current`) és a fájlkezelés (`FileSystem`) csak futó appban működik: ezeket előbb interfész mögé kell tenni (C.2), és a teszt egy helyettesítő osztályt ad át. A tesztelhetőség az egyik fő oka annak, hogy az iparban az MVVM a megszokott felépítés.
 
 **Áruház.** A Google Play áruházba fejlesztői fiókkal, AAB formátumban lehet feltölteni (8.2 feladat). A feltöltött appot a Google ellenőrzi, és csak utána jelenik meg.

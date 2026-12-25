@@ -45,3 +45,8 @@ p:has(+ p.figure) { break-after: avoid; }
    bekezdés ne maradjon egyedül az oldal alján. */
 p:has(> span.meta) { break-after: avoid; }
 p:has(+ p.figure) { break-after: avoid; }
+
+
+/* A kód előtti lépés (számozott lista utolsó eleme) nem maradhat az oldal alján a kódja nélkül. */
+:is(ol, ul):has(+ div.sourceCode), :is(ol, ul):has(+ pre),
+:is(ol, ul):has(+ div.sourceCode) > li:last-child, :is(ol, ul):has(+ pre) > li:last-child { break-after: avoid; }

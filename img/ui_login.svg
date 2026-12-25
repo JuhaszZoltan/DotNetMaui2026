@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 506 494" width="506" height="494" font-family="Inter, 'Segoe UI', Arial, sans-serif">
 <g transform="translate(0 0)">
 <rect x="0.75" y="0.75" width="234.5" height="468.5" rx="24" fill="#1b2330"/>
-<clipPath id="scr140557065262800"><rect x="7" y="7" width="222" height="456" rx="18"/></clipPath>
-<g clip-path="url(#scr140557065262800)">
+<clipPath id="scr1"><rect x="7" y="7" width="222" height="456" rx="18"/></clipPath>
+<g clip-path="url(#scr1)">
 <rect x="7" y="7" width="222" height="456" fill="#ffffff"/>
 <rect x="7" y="7" width="222" height="18" fill="#14506b"/>
 <text x="21" y="20" font-size="9" font-weight="600" fill="#ffffff">9:41</text>
@@ -23,8 +23,8 @@
 </g>
 <g transform="translate(270 0)">
 <rect x="0.75" y="0.75" width="234.5" height="468.5" rx="24" fill="#1b2330"/>
-<clipPath id="scr140557063748560"><rect x="7" y="7" width="222" height="456" rx="18"/></clipPath>
-<g clip-path="url(#scr140557063748560)">
+<clipPath id="scr2"><rect x="7" y="7" width="222" height="456" rx="18"/></clipPath>
+<g clip-path="url(#scr2)">
 <rect x="7" y="7" width="222" height="456" fill="#ffffff"/>
 <rect x="7" y="7" width="222" height="18" fill="#14506b"/>
 <text x="21" y="20" font-size="9" font-weight="600" fill="#ffffff">9:41</text>

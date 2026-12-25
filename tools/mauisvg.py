@@ -194,8 +194,8 @@ class Phone:
             return o + self.o
         sx, sy, sw, sh = BEZ, BEZ, w - 2 * BEZ, PH - 2 * BEZ
         o = [f'<rect x="0.75" y="0.75" width="{w-1.5}" height="{PH-1.5}" rx="24" fill="{INK}"/>',
-             f'<clipPath id="scr{id(self)}"><rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="18"/></clipPath>',
-             f'<g clip-path="url(#scr{id(self)})">',
+             f'<clipPath id="scr{self.number}"><rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="18"/></clipPath>',
+             f'<g clip-path="url(#scr{self.number})">',
              f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="{WHITE}"/>',
              f'<rect x="{sx}" y="{sy}" width="{sw}" height="{SB}" fill="{ACC if self.title else SOFT}"/>',
              f'<text x="{sx+14}" y="{sy+13}" font-size="9" font-weight="600" fill="{WHITE if self.title else MUTED}">9:41</text>',
@@ -228,7 +228,8 @@ def figure(*phones, gap=34):
     W = sum(p.w for p in phones) + gap * (len(phones) - 1); H = PH + (24 if cap else 0)
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{FONT}">']
     x = 0
-    for p in phones:
+    for number, p in enumerate(phones, 1):
+        p.number = number
         out.append(f'<g transform="translate({x} 0)">'); out += p.render()
         if p.caption:
             out.append(f'<text x="{p.w/2}" y="{PH+17}" font-size="11.5" fill="{ACC}" text-anchor="middle" font-style="italic">{esc(p.caption)}</text>')
