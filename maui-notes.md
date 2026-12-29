@@ -3069,7 +3069,7 @@ A tizedesjel a telefon nyelvi beállításától függ: angol nyelvű emulátoro
 >
 > A névtér: `using System.Windows.Input;`
 
-**Felület:** új projekt `CounterMvvm` néven. A `CounterViewModel.cs` osztály eleje (az esemény és az `OnPropertyChanged()` metódus) ugyanaz, mint az előző feladatban. A számláló tulajdonsága minden változáskor szól a nullázó parancsnak is:
+**Felület:** új projekt `CounterMvvm` néven. A `CounterViewModel.cs` osztály eleje (az esemény és az `OnPropertyChanged()` metódus) ugyanaz, mint az előző feladatban, a `using System.ComponentModel;` mellé pedig a `using System.Windows.Input;` is kell. A számláló tulajdonsága minden változáskor szól a nullázó parancsnak is:
 
 ```csharp
 int count = 0;
@@ -4680,7 +4680,7 @@ public MainPage()
 }
 ```
 
-6. Három esemény indít lekérdezést: a városváltás, a címsor gombja és a lehúzás. Mindhárom ugyanazt a metódust hívja:
+6. A 7.2 feladat `OnLoadClicked()` metódusát töröld: a gombja már nincs az oldalon, a szerepét a `LoadAsync()` veszi át. Három esemény indít lekérdezést: a városváltás, a címsor gombja és a lehúzás. Mindhárom ugyanazt a metódust hívja:
 
 ```csharp
 private async void OnCitySelectedIndexChanged(object? sender, EventArgs e)
@@ -4849,7 +4849,7 @@ public static WeatherResponse? LoadLast(City city)
 }
 ```
 
-3. A `LoadAsync()` új változata előbb megnézi, van-e net. A kérés `try` blokkba kerül; siker esetén ment is. A fájl elejére kell: `using System.Text.Json;` (a `JsonException` miatt).
+3. A `LoadAsync()` új változata előbb megnézi, van-e net. A kérés `try` blokkba kerül; siker esetén ment is. A fájl elejére kell: `using System.Net;` (a `WebException` miatt) és `using System.Text.Json;` (a `JsonException` miatt).
 
 ```csharp
 private async Task LoadAsync()
@@ -5239,7 +5239,7 @@ private async Task LoadAsync()
 }
 ```
 
-7. Az `AddTrailPage` gombja először összeállítja a túrát. A hosszban a tizedesvesszőt pontra cseréli, és *invariant culture* szerint alakítja számmá, hogy `14,5` és `14.5` is jó legyen. (Angol nyelvű emulátoron a számbillentyűzet a vesszőt be sem engedi: ott ponttal írd.)
+7. Az `AddTrailPage` gombja először összeállítja a túrát. A fájl elejére kell: `using System.Globalization;`, `using System.Net;` és `using System.Text.Json;`. A hosszban a tizedesvesszőt pontra cseréli, és *invariant culture* szerint alakítja számmá, hogy `14,5` és `14.5` is jó legyen. (Angol nyelvű emulátoron a számbillentyűzet a vesszőt be sem engedi: ott ponttal írd.)
 
 ```csharp
 private async void OnSendClicked(object? sender, EventArgs e)
@@ -6272,7 +6272,7 @@ public class ForecastDay
 }
 ```
 
-3. A `Services\WeatherService.cs` lekéri az előrejelzést, és rögtön napok listájává alakítja. Az időjárás-kód leírását adó `Describe()` metódus a 7.2 feladat `switch` kifejezése. Ez is közönséges osztály, a `HttpClient` az adattagja, tíz másodperces időkorláttal (7.4 feladat):
+3. A `Services\WeatherService.cs` lekéri az előrejelzést, és rögtön napok listájává alakítja. Az időjárás-kód leírását adó `Describe()` metódus a 7.2 feladat `switch` kifejezése. Ez is közönséges osztály, a `HttpClient` az adattagja, tíz másodperces időkorláttal (7.4 feladat). A fájl elejére kell: `using System.Globalization;`, `using System.Net.Http.Json;` és `using TripPlanner.Models;`
 
 ```csharp
 HttpClient client = new()
@@ -6319,7 +6319,7 @@ public async Task<List<ForecastDay>> GetForecastAsync(Destination destination)
 }
 ```
 
-4. A `ViewModels\DestinationDetailsViewModel.cs` két szolgáltatást kér a konstruktorában: az időjárást most, a tervek tárát a következő feladatban használja. A `TripStore` osztályt ezért egyelőre üresen hozd létre a `Services` mappában (`public class TripStore { }`). A ViewModelnek négy értesítő tulajdonsága van: az úti cél, a napok, a „dolgozom” jelző és az állapotszöveg.
+4. A `ViewModels\DestinationDetailsViewModel.cs` két szolgáltatást kér a konstruktorában: az időjárást most, a tervek tárát a következő feladatban használja. A `TripStore` osztályt ezért egyelőre üresen hozd létre a `Services` mappában (`public class TripStore { }`). A ViewModelnek négy értesítő tulajdonsága van: az úti cél, a napok, a „dolgozom” jelző és az állapotszöveg. A fájl elejére kell: `using System.Net;`, `using System.Text.Json;`, `using CommunityToolkit.Mvvm.ComponentModel;`, továbbá a `TripPlanner.Models` és a `TripPlanner.Services` névtér.
 
    ```csharp
    public partial class DestinationDetailsViewModel : ObservableObject, IQueryAttributable
@@ -6466,7 +6466,7 @@ public class Trip
 }
 ```
 
-2. A `Services\TripStore.cs` a tervek közös tára. Az eleje a 6.2 feladat mintáját követi, de nem `static`. Mivel `AddSingleton` sorral regisztrálod, az egész appban egyetlen példánya lesz, tehát a két oldal ugyanazt a gyűjteményt látja.
+2. A `Services\TripStore.cs` a tervek közös tára. Az eleje a 6.2 feladat mintáját követi, de nem `static`. Mivel `AddSingleton` sorral regisztrálod, az egész appban egyetlen példánya lesz, tehát a két oldal ugyanazt a gyűjteményt látja. A fájl elejére kell: `using System.Collections.ObjectModel;`, `using System.Text.Json;` és `using TripPlanner.Models;`
 
 ```csharp
 public ObservableCollection<Trip> Trips { get; } = new();
@@ -6549,7 +6549,7 @@ private void Save()
         Command="{Binding PlanCommand}" />
 ```
 
-   A `DestinationDetailsViewModel` kapja a hozzájuk tartozó tulajdonságokat és a parancsot. A legkorábbi választható nap a mai, az alapérték a holnapi. A `Date` típusa `DateTime?`, mert a `DatePicker` értéke üres is lehet. A parancs elkészíti a tervet, üzen, és visszalép:
+   A `DestinationDetailsViewModel` kapja a hozzájuk tartozó tulajdonságokat és a parancsot. A legkorábbi választható nap a mai, az alapérték a holnapi. A `Date` típusa `DateTime?`, mert a `DatePicker` értéke üres is lehet. A parancs elkészíti a tervet, üzen, és visszalép; a `[RelayCommand]` miatt a fájl elejére kell: `using CommunityToolkit.Mvvm.Input;`
 
 ```csharp
 public DateTime MinimumDate { get; } = DateTime.Today;
@@ -6643,7 +6643,7 @@ private async Task PlanAsync()
 </ContentPage>
 ```
 
-6. A `ViewModels\TripsViewModel.cs` a konstruktorában betölti a terveket, a `Trips` tulajdonsága pedig a tár gyűjteményét adja tovább. A `Summary` számított tulajdonság; a `Refresh()` metódus szól a felületnek, hogy olvassa ki újra:
+6. A `ViewModels\TripsViewModel.cs` a konstruktorában betölti a terveket, a `Trips` tulajdonsága pedig a tár gyűjteményét adja tovább. A `Summary` számított tulajdonság; a `Refresh()` metódus szól a felületnek, hogy olvassa ki újra. A fájl elejére kell: `using System.Collections.ObjectModel;`, a `CommunityToolkit.Mvvm` két névtere (`ComponentModel` és `Input`), továbbá a `TripPlanner.Models` és a `TripPlanner.Services`.
 
    ```csharp
    public partial class TripsViewModel : ObservableObject

@@ -16,6 +16,7 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását köve
 
 - 2.5, 2.6, 3.1, 3.3, 3.4, 5.4, 6.2, 6.4, 7.4, 7.5, 9.2, 9.4: a 40 sornál hosszabb kódblokk két-három darabban, a darabok előtt magyarázattal. A kód nem változott.
 - 2.6, 7.3, 9.3, 9.4: a mezők, az oldal eleje, illetve a kliens időkorlátja kódként is ott van, nem csak mondatban leírva.
+- 5.3, 7.4, 7.5, 9.3, 9.4: a lépések megmondják, melyik `using` sorok kellenek a fájl elejére; a 7.3 azt is, hogy a 7.2 `OnLoadClicked()` metódusa törlendő.
 - 4.3, 9.2: az adatfájl neve hivatkozás a `data` mappa fájljára.
 - 7.5: a szerver kész projektje a `samples` mappából indítható, nem kell külön elkérni.
 - PDF: a repó fájljaira mutató hivatkozások a kiadás címkéjére visznek.
