@@ -8,6 +8,15 @@ const SCALE = 0.9;
   const page = await browser.newPage();
   await page.goto('file://' + require('path').resolve(input));
   await page.evaluate(() => document.fonts.ready);
+  // A relatív hivatkozások (samples/…, data/…) a PDF-ben a repóra mutatnak, a kiadás címkéjére (NOTES_REF, például v0.9.1).
+  await page.evaluate(({ repo, ref }) => {
+    for (const link of document.querySelectorAll('a[href]')) {
+      const href = link.getAttribute('href');
+      if (/^(#|[a-z]+:)/i.test(href)) continue;
+      const isFile = /\.[a-z0-9]+(#.*)?$/i.test(href);
+      link.setAttribute('href', `${repo}/${isFile ? 'blob' : 'tree'}/${ref}/${href}`);
+    }
+  }, { repo: 'https://github.com/JuhaszZoltan/DotNetMaui2026', ref: process.env.NOTES_REF || 'main' });
   // Ha valami szélesebb az oldalnál, a böngésző magától lekicsinyítené az egész oldalt: ezt jelezzük.
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   if (overflow > 0) console.error(`FIGYELEM: a tartalom ${overflow}px-lel szélesebb az oldalnál.`);

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 4.2–4.4 feladat: Étlap, a kereséssel és a szűréssel együtt. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MenuCard"
+             x:Class="MenuCard.MainPage"
+             Title="Étlap">
+
+    <!-- A csillagos sorba kerül a lista: így tudja, mennyi helye van, és görget. -->
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+
+        <!-- A három szűrő változása ugyanazt a metódust futtatja. -->
+        <SearchBar Grid.Row="0"
+                   x:Name="searchBar"
+                   Placeholder="keresés az étlapon"
+                   TextChanged="OnFilterChanged" />
+
+        <HorizontalStackLayout Grid.Row="1" Padding="16,0" Spacing="10">
+            <Picker x:Name="categoryPicker"
+                    Title="Kategória"
+                    WidthRequest="150"
+                    SelectedIndexChanged="OnFilterChanged" />
+            <Switch x:Name="vegetarianSwitch"
+                    Toggled="OnFilterChanged" />
+            <Label Text="csak húsmentes"
+                   VerticalOptions="Center" />
+        </HorizontalStackLayout>
+
+        <CollectionView Grid.Row="2"
+                        x:Name="dishesCollectionView"
+                        SelectionMode="Single"
+                        SelectionChanged="OnDishesSelectionChanged">
+
+            <CollectionView.ItemTemplate>
+                <!-- Egy sor kinézete. Az x:DataType miatt a fordító szól, ha egy tulajdonság
+                     nevét elgépeled. -->
+                <DataTemplate x:DataType="local:Dish">
+
+                    <Grid Padding="16,10"
+                          RowDefinitions="Auto,Auto"
+                          ColumnDefinitions="*,Auto">
+
+                        <Label Grid.Row="0" Grid.Column="0"
+                               Text="{Binding Name}"
+                               FontAttributes="Bold" />
+
+                        <Label Grid.Row="1" Grid.Column="0"
+                               Text="{Binding Category}"
+                               FontSize="13"
+                               TextColor="Gray" />
+
+                        <Label Grid.Row="0" Grid.Column="1" Grid.RowSpan="2"
+                               Text="{Binding Price, StringFormat='{0} Ft'}"
+                               VerticalOptions="Center" />
+
+                    </Grid>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <!-- Ez látszik, ha a keresésnek nincs találata. -->
+            <CollectionView.EmptyView>
+                <Label Text="Nincs a keresésnek megfelelő étel."
+                       Padding="16"
+                       HorizontalOptions="Center" />
+            </CollectionView.EmptyView>
+
+        </CollectionView>
+
+        <Label Grid.Row="3"
+               x:Name="countLabel"
+               Padding="16,8" />
+
+    </Grid>
+
+</ContentPage>

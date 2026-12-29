@@ -2,14 +2,15 @@
 
 Jegyzet és feladatgyűjtemény mobilalkalmazás-fejlesztéshez, C# nyelven. Azoknak szól, akik a Windows Forms alapjait már ismerik, de mobilalkalmazást és XML-t még nem láttak. Az első fejezet a környezet beállításával és az első appal indul, a kilencedik egy teljes alkalmazással zár, amely ugyanabból a kódból Androidon és Windowson is fut.
 
-**Verzió:** [0.9](https://github.com/JuhaszZoltan/DotNetMaui2026/releases/tag/v0.9) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
+**Verzió:** [0.9.1](https://github.com/JuhaszZoltan/DotNetMaui2026/releases/tag/v0.9.1) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
 
 Legfrissebb verzió: https://github.com/JuhaszZoltan/DotNetMaui2026/releases/latest
 
-A kiadás oldaláról két fájl tölthető le (a név végén a verziószám áll):
+A kiadás oldaláról három fájl tölthető le (a név végén a verziószám áll):
 
 - `DotNetMauiNotes2026ByJZv….pdf`: a jegyzet;
-- `DotNetMauiFiles2026ByJZv….zip`: a feladatok adatfájljai, vagyis a `data` mappa.
+- `DotNetMauiFiles2026ByJZv….zip`: a feladatok adatfájljai, vagyis a `data` mappa;
+- `DotNetMauiSamples2026ByJZv….zip`: a vezetett feladatok kész, futtatható projektjei, vagyis a [`samples`](samples) mappa.
 
 ## Jegyzet
 
@@ -43,9 +44,12 @@ DotNetMaui2026/
 │   └── shot_*.png            képernyőképek a kész appokról
 ├── data/                     adatfájlok a feladatokhoz (UTF-8, kitalált adatok)
 │   └── README.md             melyik fájl melyik feladathoz kell
+├── samples/                  a vezetett feladatok kész projektjei, megjegyzésekkel (Android és Windows)
+│   ├── Ch01/ … Ch09/         fejezetenként; a 7.5 feladat szervere: Ch07/TrailsApi
+│   └── README.md             melyik projekt melyik feladathoz tartozik
 ├── tools/
 │   ├── build.sh              a PDF újraépítése egy lépésben
-│   ├── release.sh            a kiadás két letölthető fájlja a release mappába (PDF és zip)
+│   ├── release.sh            a kiadás három letölthető fájlja a release mappába (PDF és két zip)
 │   ├── mauisvg.py            a UI-vázlatok rajzolója
 │   ├── figures.py            a UI-vázlatok leírása
 │   └── pdf/
@@ -68,7 +72,9 @@ Kell hozzá: Visual Studio 2026 a *.NET Multi-platform App UI development* workl
 
 A 01–08. fejezet feladataihoz külön csomagot nem kell telepíteni. A 09. fejezet a [CommunityToolkit.Mvvm](https://www.nuget.org/packages/CommunityToolkit.Mvvm) NuGet-csomagot használja.
 
-A 7.5 feladat egy helyben futó Web API-t hív; ez az ASP.NET Core-jegyzet minta-API-ja (`TrailsApi`).
+A 7.5 feladat egy helyben futó Web API-t hív; a kész szerver a [`samples/Ch07/TrailsApi`](samples/Ch07/TrailsApi) mappában van.
+
+A vezetett feladatok kész appjai a [`samples`](samples) mappában vannak, a leírásuk a [`samples/README.md`](samples/README.md) fájlban. A jegyzet a teljes programokra fájlnévvel és sorszámmal hivatkozik.
 
 ## A PDF elkészítése
 
@@ -78,7 +84,7 @@ Kell hozzá: Python 3, [pandoc](https://pandoc.org/), Node.js és [Playwright](h
 sh tools/build.sh
 ```
 
-Az eredmény a `maui-notes.pdf`, amelyet a `.gitignore` kihagy a repóból. A kész PDF a kiadások (releases) oldaláról tölthető le. A kiadás két fájlját a `sh tools/release.sh 0.9.0` készíti el a `release` mappába; a zip a legutóbbi commit `data` mappájából készül.
+Az eredmény a `maui-notes.pdf`, amelyet a `.gitignore` kihagy a repóból. A kész PDF a kiadások (releases) oldaláról tölthető le. A kiadás három fájlját a `sh tools/release.sh 0.9.1` készíti el a `release` mappába; a két zip a legutóbbi commit `data` és `samples` mappájából készül. A PDF-ben a repó fájljaira mutató hivatkozások a kiadás címkéjére (`v0.9.1`) visznek.
 
 A UI-vázlatok a `tools/figures.py` leírásaiból készülnek: `python3 tools/mauisvg.py img` (Pillow kell hozzá).
 

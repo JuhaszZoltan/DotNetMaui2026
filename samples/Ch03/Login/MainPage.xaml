@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 3.2 feladat: Bejelentkezés. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Login.MainPage"
+             Title="Bejelentkezés">
+
+    <!-- Az utolsó sor csillagos: megkapja az összes maradék magasságot, ezért kerül az
+         üzenet alulra. -->
+    <Grid Padding="24"
+          RowDefinitions="Auto,Auto,Auto,*"
+          ColumnDefinitions="Auto,*"
+          RowSpacing="12"
+          ColumnSpacing="12">
+
+        <Label Grid.Row="0" Grid.Column="0"
+               Text="E-mail"
+               VerticalOptions="Center" />
+        <Entry Grid.Row="0" Grid.Column="1"
+               x:Name="emailEntry"
+               Keyboard="Email"
+               Placeholder="nev@example.com" />
+
+        <Label Grid.Row="1" Grid.Column="0"
+               Text="Jelszó"
+               VerticalOptions="Center" />
+        <Entry Grid.Row="1" Grid.Column="1"
+               x:Name="passwordEntry"
+               IsPassword="True" />
+
+        <Button Grid.Row="2" Grid.Column="1"
+                Text="Belépés"
+                Clicked="OnLoginClicked" />
+
+        <!-- Két oszlopon átnyúlik, és a cellája aljához igazodik. -->
+        <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2"
+               x:Name="messageLabel"
+               Text="A jelszó legalább 8 karakter."
+               HorizontalOptions="Center"
+               VerticalOptions="End" />
+
+    </Grid>
+
+</ContentPage>

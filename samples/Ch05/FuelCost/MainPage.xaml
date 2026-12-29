@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 5.2 feladat: Útiköltség. Egyik vezérlőnek sincs neve: a kód egyikre sem hivatkozik. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:FuelCost"
+             x:Class="FuelCost.MainPage"
+             x:DataType="local:FuelViewModel"
+             Title="Útiköltség">
+
+    <VerticalStackLayout Padding="24" Spacing="10">
+
+        <!-- A Label csak olvassa a tulajdonságot, a Slider írja is (kétirányú kötés). -->
+        <Label Text="{Binding Distance, StringFormat='Távolság: {0:F0} km'}" />
+        <Slider Maximum="1000" Minimum="0"
+                Value="{Binding Distance}" />
+
+        <Label Text="{Binding Consumption, StringFormat='Fogyasztás: {0:F1} l/100 km'}" />
+        <Slider Maximum="15" Minimum="3"
+                Value="{Binding Consumption}" />
+
+        <Label Text="{Binding PricePerLiter, StringFormat='Benzinár: {0:F0} Ft/l'}" />
+        <Slider Maximum="900" Minimum="400"
+                Value="{Binding PricePerLiter}" />
+
+        <Label Text="{Binding Cost, StringFormat='Az út ára: {0:F0} Ft'}"
+               FontSize="28"
+               Margin="0,20,0,0" />
+
+    </VerticalStackLayout>
+
+</ContentPage>

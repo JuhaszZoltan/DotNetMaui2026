@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 7.2–7.4 feladat: Időjárás, előrejelzéssel és mentett adattal. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Weather"
+             x:Class="Weather.MainPage"
+             Title="Időjárás">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Frissítés"
+                     Clicked="OnRefreshClicked" />
+    </ContentPage.ToolbarItems>
+
+    <!-- Négy sor: város, mostani időjárás, állapotsor, és a maradék helyen a napok listája. -->
+    <Grid Padding="16"
+          RowDefinitions="Auto,Auto,Auto,*"
+          RowSpacing="8">
+
+        <Picker Grid.Row="0" x:Name="cityPicker"
+                Title="város"
+                SelectedIndexChanged="OnCitySelectedIndexChanged" />
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="Auto,*"
+              ColumnSpacing="16">
+
+            <Label Grid.Column="0" x:Name="temperatureLabel"
+                   FontSize="44" />
+
+            <VerticalStackLayout Grid.Column="1"
+                                 VerticalOptions="Center">
+                <Label x:Name="descriptionLabel" FontSize="18" />
+                <Label x:Name="windLabel" />
+            </VerticalStackLayout>
+
+        </Grid>
+
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,Auto">
+            <Label Grid.Column="0" x:Name="statusLabel"
+                   FontSize="12"
+                   TextColor="Gray"
+                   VerticalOptions="Center" />
+            <ActivityIndicator Grid.Column="1" x:Name="loadingIndicator"
+                               HeightRequest="24" />
+        </Grid>
+
+        <!-- A lista lehúzása frissít. A jelzést a kódnak kell kikapcsolnia (OnRefreshing). -->
+        <RefreshView Grid.Row="3" x:Name="refreshView"
+                     Refreshing="OnRefreshing">
+
+            <CollectionView x:Name="daysCollectionView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="local:DayForecast">
+
+                        <Grid Padding="4,10"
+                              RowDefinitions="Auto,Auto"
+                              ColumnDefinitions="*,Auto">
+
+                            <Label Grid.Row="0" Grid.Column="0"
+                                   Text="{Binding Day}"
+                                   FontAttributes="Bold" />
+
+                            <Label Grid.Row="1" Grid.Column="0"
+                                   Text="{Binding Description}"
+                                   TextColor="Gray" />
+
+                            <Label Grid.Row="0" Grid.Column="1" Grid.RowSpan="2"
+                                   Text="{Binding Range}"
+                                   VerticalOptions="Center" />
+
+                        </Grid>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </RefreshView>
+
+    </Grid>
+
+</ContentPage>

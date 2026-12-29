@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 1.4 feladat: az első saját képernyő. A gyökérelem egy oldal (ContentPage). Az x:Class
+     köti össze a MainPage.xaml.cs fájlban lévő osztállyal. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Hello.MainPage"
+             Title="Első app">
+
+    <!-- A gyerekeit egymás alá rakja. Padding: belső margó, Spacing: a gyerekek közötti
+         távolság. -->
+    <VerticalStackLayout Padding="30" Spacing="20">
+
+        <Label Text="Szia, MAUI!"
+               FontSize="32"
+               HorizontalOptions="Center" />
+
+        <Label Text="Ez az első saját képernyőm."
+               HorizontalOptions="Center" />
+
+    </VerticalStackLayout>
+
+</ContentPage>

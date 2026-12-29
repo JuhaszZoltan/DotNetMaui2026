@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Új túra küldése a szervernek. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Trails.AddTrailPage"
+             Title="Új túra">
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="24" Spacing="10">
+
+            <Entry x:Name="nameEntry"
+                   Placeholder="a túra neve" />
+
+            <Entry x:Name="regionEntry"
+                   Placeholder="tájegység" />
+
+            <Entry x:Name="lengthEntry"
+                   Placeholder="hossz (km)"
+                   Keyboard="Numeric" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Switch x:Name="circularSwitch" />
+                <Label Text="körtúra"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Button x:Name="sendButton"
+                    Text="Felvétel"
+                    Clicked="OnSendClicked" />
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

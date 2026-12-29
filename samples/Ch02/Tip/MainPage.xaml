@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 2.4 feladat: Borravaló. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tip.MainPage"
+             Title="Borravaló">
+
+    <VerticalStackLayout Padding="30" Spacing="15">
+
+        <Label Text="A számla összege (Ft)" />
+
+        <!-- Számbillentyűzetet kér. A bevitelt ettől még a kódban ellenőrizni kell: a mező
+             üres is lehet. -->
+        <Entry x:Name="billEntry"
+               Keyboard="Numeric"
+               Placeholder="például 8400"
+               TextChanged="OnBillTextChanged" />
+
+        <Label x:Name="percentLabel"
+               Text="Borravaló: 10%" />
+
+        <!-- A ValueChanged a Value után áll: ha előtte volna, a Value beállítása már
+             betöltés közben lefuttatná az eseménykezelőt, félkész oldalon. -->
+        <Slider x:Name="percentSlider"
+                Minimum="0"
+                Maximum="25"
+                Value="10"
+                ValueChanged="OnPercentValueChanged" />
+
+        <Label x:Name="tipLabel"
+               Text="Borravaló: –" />
+
+        <Label x:Name="totalLabel"
+               Text="Fizetendő: –"
+               FontSize="28" />
+
+    </VerticalStackLayout>
+
+</ContentPage>

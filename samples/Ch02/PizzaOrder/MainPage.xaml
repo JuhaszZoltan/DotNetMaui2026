@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 2.5 feladat: Pizzarendelés. Mind a négy változás-esemény ugyanarra a metódusra iratkozik
+     fel. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PizzaOrder.MainPage"
+             Title="Pizzarendelés">
+
+    <VerticalStackLayout Padding="30" Spacing="12">
+
+        <!-- A lehetőségeket a kód adja meg (ItemsSource). -->
+        <Picker x:Name="sizePicker"
+                Title="Válassz méretet!"
+                SelectedIndexChanged="OnOrderChanged" />
+
+        <HorizontalStackLayout Spacing="10">
+            <!-- A jelölőnégyzetnek nincs saját felirata: a szöveg egy mellé tett Label. -->
+            <CheckBox x:Name="cheeseCheckBox"
+                      CheckedChanged="OnOrderChanged" />
+            <Label Text="Extra sajt (+400 Ft)"
+                   VerticalOptions="Center" />
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout Spacing="10">
+            <Switch x:Name="deliverySwitch"
+                    Toggled="OnOrderChanged" />
+            <Label Text="Házhoz szállítás (+600 Ft)"
+                   VerticalOptions="Center" />
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout Spacing="10">
+            <!-- Két gomb, 1 és 10 között léptet. -->
+            <Stepper x:Name="countStepper"
+                     Minimum="1"
+                     Maximum="10"
+                     Increment="1"
+                     ValueChanged="OnOrderChanged" />
+            <Label x:Name="countLabel"
+                   Text="1 db"
+                   VerticalOptions="Center" />
+        </HorizontalStackLayout>
+
+        <Label x:Name="totalLabel"
+               Text="Válassz méretet!"
+               FontSize="24" />
+
+        <!-- Méret nélkül nem lehet rendelni, ezért a gomb letiltva indul. -->
+        <Button x:Name="orderButton"
+                Text="Megrendelem"
+                IsEnabled="False"
+                Clicked="OnOrderClicked" />
+
+    </VerticalStackLayout>
+
+</ContentPage>

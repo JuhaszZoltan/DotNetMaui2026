@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 6.2–6.4 feladat: a filmek listája, a címsorban az Új film gombbal. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MovieShelf"
+             x:Class="MovieShelf.MoviesPage"
+             Title="Filmek">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Új film"
+                     Clicked="OnAddClicked" />
+    </ContentPage.ToolbarItems>
+
+    <!-- Egy film kijelölése nyitja meg a részletek oldalt. -->
+    <CollectionView x:Name="moviesCollectionView"
+                    SelectionMode="Single"
+                    SelectionChanged="OnMoviesSelectionChanged">
+
+        <CollectionView.ItemTemplate>
+            <!-- Bal oldalon a cím, alatta az év és a műfaj; jobb oldalon, két soron át, az
+                 értékelés. -->
+            <DataTemplate x:DataType="local:Movie">
+
+                <Grid Padding="16,10"
+                      RowDefinitions="Auto,Auto"
+                      ColumnDefinitions="*,Auto">
+
+                    <Label Grid.Row="0" Grid.Column="0"
+                           Text="{Binding Title}"
+                           FontAttributes="Bold" />
+
+                    <Label Grid.Row="1" Grid.Column="0"
+                           Text="{Binding Info}"
+                           FontSize="13"
+                           TextColor="Gray" />
+
+                    <Label Grid.Row="0" Grid.Column="1" Grid.RowSpan="2"
+                           Text="{Binding Rating, StringFormat='{0}/10'}"
+                           FontSize="20"
+                           VerticalOptions="Center" />
+
+                </Grid>
+
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+
+        <CollectionView.EmptyView>
+            <Label Text="Még nincs film a polcon."
+                   Padding="16"
+                   HorizontalOptions="Center" />
+        </CollectionView.EmptyView>
+
+    </CollectionView>
+
+</ContentPage>

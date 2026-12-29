@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 6.2 feladat: statisztika. A feliratokat az OnAppearing() tölti ki. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MovieShelf.StatsPage"
+             Title="Statisztika">
+
+    <Grid Padding="24"
+          RowDefinitions="Auto,Auto,Auto,Auto,*"
+          RowSpacing="10">
+
+        <Label Grid.Row="0" x:Name="countLabel" FontSize="20" />
+        <Label Grid.Row="1" x:Name="averageLabel" />
+        <Label Grid.Row="2" x:Name="bestLabel" />
+
+        <Label Grid.Row="3"
+               Text="Műfajok"
+               FontAttributes="Bold"
+               Margin="0,16,0,0" />
+
+        <CollectionView Grid.Row="4" x:Name="genresCollectionView" />
+
+    </Grid>
+
+</ContentPage>

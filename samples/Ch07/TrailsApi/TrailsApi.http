@@ -1,0 +1,34 @@
+@host = http://localhost:5080
+
+### Az összes útvonal
+GET {{host}}/api/trails
+
+### Szűrés tájegységre
+GET {{host}}/api/trails?region=mátra
+
+### Egy útvonal
+GET {{host}}/api/trails/1
+
+### Nem létező útvonal (404)
+GET {{host}}/api/trails/999
+
+### Új útvonal (201)
+POST {{host}}/api/trails
+Content-Type: application/json
+
+{
+  "name": "Dobogókői panorámaút",
+  "region": "Pilis",
+  "lengthKm": 7.3,
+  "isCircular": false
+}
+
+### Hibás adat (400)
+POST {{host}}/api/trails
+Content-Type: application/json
+
+{
+  "name": "X",
+  "region": "",
+  "lengthKm": 0
+}

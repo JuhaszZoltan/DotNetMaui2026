@@ -1,0 +1,16 @@
+name,category,price,vegetarian
+Gulyásleves,Leves,2400,false
+Gombakrémleves,Leves,1900,true
+Húsleves cérnametélttel,Leves,2100,false
+Hideg meggyleves,Leves,1900,true
+Rántott sajt,Főétel,3600,true
+Csirkepaprikás galuskával,Főétel,4200,false
+Bécsi szelet,Főétel,4900,false
+Grillezett padlizsán,Főétel,3600,true
+Harcsapaprikás túrós csuszával,Főétel,5400,false
+Somlói galuska,Desszert,1800,true
+Túrógombóc,Desszert,1800,true
+Gesztenyepüré,Desszert,1500,true
+Házi limonádé,Ital,1100,true
+Ásványvíz,Ital,600,true
+Eszpresszó,Ital,700,true

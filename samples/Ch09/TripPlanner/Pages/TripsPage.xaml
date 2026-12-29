@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 9.4 feladat: a tervek listája, alul összegzéssel. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:TripPlanner.Models"
+             xmlns:viewmodels="clr-namespace:TripPlanner.ViewModels"
+             x:Class="TripPlanner.Pages.TripsPage"
+             x:DataType="viewmodels:TripsViewModel"
+             Title="Terveim">
+
+    <ContentPage.ToolbarItems>
+        <!-- A címsor gombja is köthető parancshoz. -->
+        <ToolbarItem Text="Törlés"
+                     Command="{Binding DeleteCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid Padding="12"
+          RowDefinitions="*,Auto"
+          RowSpacing="8">
+
+        <CollectionView Grid.Row="0"
+                        ItemsSource="{Binding Trips}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding SelectedTrip}">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Trip">
+                    <VerticalStackLayout Padding="8,10" Spacing="2">
+                        <Label Text="{Binding DestinationName}"
+                               FontSize="17"
+                               FontAttributes="Bold" />
+                        <Label Text="{Binding DateText}" />
+                        <Label Text="{Binding Note}"
+                               TextColor="Gray" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <Label Text="Még nincs terved. Válassz úti célt az első fülön!"
+                       Padding="16"
+                       HorizontalOptions="Center" />
+            </CollectionView.EmptyView>
+
+        </CollectionView>
+
+        <Label Grid.Row="1"
+               Text="{Binding Summary}"
+               TextColor="Gray" />
+
+    </Grid>
+
+</ContentPage>

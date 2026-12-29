@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 5.1 feladat: Csúszka és felirat. Két vezérlő közvetlenül egymáshoz kötve, C# kód nélkül. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FontPreview.MainPage"
+             Title="Betűméret">
+
+    <VerticalStackLayout Padding="24" Spacing="16">
+
+        <Entry x:Name="textEntry"
+               Text="Árvíztűrő tükörfúrógép" />
+
+        <!-- Előbb a Maximum, aztán a Minimum, végül a Value: így az érték végig a határok
+             között marad. -->
+        <Slider x:Name="sizeSlider"
+                Maximum="60"
+                Minimum="10"
+                Value="24" />
+
+        <!-- A Source mondja meg, melyik vezérlő a forrás; a StringFormat formázza az
+             értéket. -->
+        <Label Text="{Binding Value,
+                              Source={x:Reference sizeSlider},
+                              StringFormat='Méret: {0:F0}'}" />
+
+        <Label Text="{Binding Text, Source={x:Reference textEntry}}"
+               FontSize="{Binding Value, Source={x:Reference sizeSlider}}" />
+
+    </VerticalStackLayout>
+
+</ContentPage>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 6.4 feladat: új film felvétele. A Shell.PresentationMode teszi modálissá az oldalt:
+     nincs címsor, nincs fülsor, a saját gombjaival lehet elhagyni. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MovieShelf.AddMoviePage"
+             Title="Új film"
+             Shell.PresentationMode="Modal">
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="24" Spacing="10">
+
+            <Label Text="Új film"
+                   FontSize="24"
+                   FontAttributes="Bold" />
+
+            <Entry x:Name="titleEntry"
+                   Placeholder="cím" />
+
+            <Entry x:Name="yearEntry"
+                   Placeholder="megjelenés éve"
+                   Keyboard="Numeric" />
+
+            <Picker x:Name="genrePicker"
+                    Title="műfaj" />
+
+            <Label x:Name="ratingLabel"
+                   Text="Értékelés: 5/10" />
+            <!-- A határok előbb, az érték utánuk, az esemény a végén. -->
+            <Slider x:Name="ratingSlider"
+                    Maximum="10"
+                    Minimum="1"
+                    Value="5"
+                    ValueChanged="OnRatingValueChanged" />
+
+            <Editor x:Name="noteEditor"
+                    Placeholder="megjegyzés"
+                    HeightRequest="100" />
+
+            <!-- Két egyforma széles oszlop: a két gomb osztozik a teljes szélességen. -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Grid.Column="0"
+                        Text="Mégse"
+                        Clicked="OnCancelClicked" />
+                <Button Grid.Column="1"
+                        Text="Mentés"
+                        Clicked="OnSaveClicked" />
+            </Grid>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

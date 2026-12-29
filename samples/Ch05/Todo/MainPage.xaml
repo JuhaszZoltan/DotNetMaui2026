@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 5.4 feladat: Teendőlista. View–ViewModel–Model együtt. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Todo"
+             x:Class="Todo.MainPage"
+             x:DataType="local:TodoViewModel"
+             Title="Teendők">
+
+    <Grid Padding="16"
+          RowDefinitions="Auto,*,Auto"
+          ColumnDefinitions="*,Auto"
+          RowSpacing="12"
+          ColumnSpacing="8">
+
+        <!-- A ReturnCommand a billentyűzet Kész gombjára futtatja a parancsot. -->
+        <Entry Grid.Row="0" Grid.Column="0"
+               Text="{Binding NewTitle}"
+               Placeholder="új teendő"
+               ReturnCommand="{Binding AddCommand}" />
+        <Button Grid.Row="0" Grid.Column="1"
+                Text="Hozzáad"
+                Command="{Binding AddCommand}" />
+
+        <CollectionView Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                        ItemsSource="{Binding Items}">
+            <CollectionView.ItemTemplate>
+                <!-- A sablonon belül a kötések már nem a ViewModelre, hanem az aktuális
+                     teendőre vonatkoznak. -->
+                <DataTemplate x:DataType="local:TodoItem">
+                    <HorizontalStackLayout Spacing="8">
+                        <CheckBox IsChecked="{Binding IsDone}" />
+                        <Label Text="{Binding Title}"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label Grid.Row="2" Grid.Column="0"
+               Text="{Binding Summary}"
+               VerticalOptions="Center" />
+        <Button Grid.Row="2" Grid.Column="1"
+                Text="Készek törlése"
+                Command="{Binding RemoveDoneCommand}" />
+
+    </Grid>
+
+</ContentPage>

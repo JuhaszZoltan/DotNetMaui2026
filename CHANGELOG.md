@@ -4,6 +4,22 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását köve
 
 ## [Unreleased]
 
+## [0.9.1] – 2026-12-29
+
+### Hozzáadva
+
+- `samples` mappa: a vezetett feladatok 22 kész appja megnyitható, megjegyzésekkel ellátott projektként (1–7. és 9. fejezet), és a 7.5 feladat szervere (`TrailsApi`). A kiadás mellett külön zip fájlban is letölthető.
+- 1.4, 2.2–2.6, 3.1–3.5, 4.1–4.5, 5.1–5.4, 6.1–6.4, 7.1–7.5, 9.1–9.5: „A teljes kód” sor a feladat végén, hivatkozással a kész projektre és a fontos részek sorszámaira.
+- A jegyzet eleje megmondja, hol van a teljes kód, és mikor érdemes megnyitni.
+
+### Módosítva
+
+- 2.5, 2.6, 3.1, 3.3, 3.4, 5.4, 6.2, 6.4, 7.4, 7.5, 9.2, 9.4: a 40 sornál hosszabb kódblokk két-három darabban, a darabok előtt magyarázattal. A kód nem változott.
+- 2.6, 7.3, 9.3, 9.4: a mezők, az oldal eleje, illetve a kliens időkorlátja kódként is ott van, nem csak mondatban leírva.
+- 4.3, 9.2: az adatfájl neve hivatkozás a `data` mappa fájljára.
+- 7.5: a szerver kész projektje a `samples` mappából indítható, nem kell külön elkérni.
+- PDF: a repó fájljaira mutató hivatkozások a kiadás címkéjére visznek.
+
 ## [0.9] – 2026-12-25
 
 ### Hozzáadva
@@ -46,6 +62,7 @@ Az első változat.
 - Adatfájlok a `data` mappában, leírásuk a `data/README.md` fájlban.
 - PDF-építés: `tools/build.sh` (pandoc és Chromium); a UI-vázlatok rajzolója: `tools/mauisvg.py`.
 
-[Unreleased]: https://github.com/JuhaszZoltan/DotNetMaui2026/compare/v0.9...HEAD
+[Unreleased]: https://github.com/JuhaszZoltan/DotNetMaui2026/compare/v0.9.1...HEAD
+[0.9.1]: https://github.com/JuhaszZoltan/DotNetMaui2026/compare/v0.9...v0.9.1
 [0.9]: https://github.com/JuhaszZoltan/DotNetMaui2026/compare/v0.1...v0.9
 [0.1]: https://github.com/JuhaszZoltan/DotNetMaui2026/releases/tag/v0.1

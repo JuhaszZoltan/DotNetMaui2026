@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 9.3–9.5 feladat: adatlap, előrejelzés, tervezés. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:TripPlanner.Models"
+             xmlns:viewmodels="clr-namespace:TripPlanner.ViewModels"
+             x:Class="TripPlanner.Pages.DestinationDetailsPage"
+             x:DataType="viewmodels:DestinationDetailsViewModel"
+             Title="Úti cél">
+
+    <ScrollView>
+
+        <!-- A MaximumWidthRequest miatt széles ablakban sem folyik szét a tartalom. -->
+        <VerticalStackLayout Padding="24" Spacing="10"
+                             MaximumWidthRequest="640">
+
+            <Label Text="{Binding Destination.Name}"
+                   FontSize="28"
+                   FontAttributes="Bold" />
+            <Label Text="{Binding Destination.Info}"
+                   TextColor="Gray" />
+            <Label Text="{Binding Destination.Description}" />
+
+            <Label Text="Előrejelzés"
+                   FontAttributes="Bold"
+                   Margin="0,12,0,0" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Start" />
+
+            <!-- Néhány elemhez elég a BindableLayout; ScrollView elembe CollectionView nem
+                 való. -->
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Days}"
+                                 Spacing="4">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:ForecastDay">
+                        <Grid ColumnDefinitions="140,*,Auto">
+                            <Label Grid.Column="0" Text="{Binding Day}" />
+                            <Label Grid.Column="1" Text="{Binding Description}"
+                                   TextColor="Gray" />
+                            <Label Grid.Column="2" Text="{Binding Range}" />
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Label Text="{Binding WeatherStatus}"
+                   TextColor="Gray" />
+
+            <Label Text="Mikor mennél?"
+                   FontAttributes="Bold"
+                   Margin="0,12,0,0" />
+            <DatePicker MinimumDate="{Binding MinimumDate}"
+                        Date="{Binding Date}" />
+            <Entry Text="{Binding Note}"
+                   Placeholder="megjegyzés (például kivel mész)" />
+            <Button Text="Tervbe veszem"
+                    Command="{Binding PlanCommand}" />
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

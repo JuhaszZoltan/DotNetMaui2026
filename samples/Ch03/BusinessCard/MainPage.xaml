@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 3.1 feladat: Névjegykártya. Csak felület, C# kód nem tartozik hozzá. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BusinessCard.MainPage"
+             Title="Névjegy">
+
+    <VerticalStackLayout Padding="24" Spacing="12">
+
+        <!-- A kép a Resources\Images mappában van; a sablon ezt a képet készen adja. -->
+        <Image Source="dotnet_bot.png"
+               HeightRequest="140" />
+
+        <Label Text="Kovács Boglárka"
+               FontSize="28"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Label Text="szoftverfejlesztő és -tesztelő tanuló"
+               HorizontalOptions="Center" />
+
+        <!-- Keret egyetlen gyerek köré. A Margin csak fölül hagy helyet: bal, felső, jobb,
+             alsó. -->
+        <Border Padding="16"
+                Margin="0,20,0,0"
+                StrokeShape="RoundRectangle 12">
+
+            <!-- A Border egyetlen gyereke. A három sor mindegyike egy-egy vízszintes tároló. -->
+            <VerticalStackLayout Spacing="10">
+
+                <HorizontalStackLayout Spacing="12">
+                    <Label Text="✉" />
+                    <Label Text="boglarka@example.com" />
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout Spacing="12">
+                    <Label Text="☎" />
+                    <Label Text="+36 30 555 0142" />
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout Spacing="12">
+                    <Label Text="⌂" />
+                    <Label Text="Budapest" />
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+
+        </Border>
+
+    </VerticalStackLayout>
+
+</ContentPage>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 5.3 feladat: Gomb parancsra. A gombok eseménykezelő helyett a ViewModel parancsait
+     futtatják. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:CounterMvvm"
+             x:Class="CounterMvvm.MainPage"
+             x:DataType="local:CounterViewModel"
+             Title="Számláló">
+
+    <VerticalStackLayout Padding="30" Spacing="20">
+
+        <Label Text="{Binding Count}"
+               FontSize="64"
+               HorizontalOptions="Center" />
+
+        <!-- Két gomb, egy parancs: a különbséget a CommandParameter adja. -->
+        <Button Text="+1"
+                Command="{Binding AddCommand}"
+                CommandParameter="1" />
+
+        <Button Text="+10"
+                Command="{Binding AddCommand}"
+                CommandParameter="10" />
+
+        <Button Text="Nullázás"
+                Command="{Binding ResetCommand}" />
+
+    </VerticalStackLayout>
+
+</ContentPage>

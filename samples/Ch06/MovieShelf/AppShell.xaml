@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 6.1 feladat: az app váza. A TabBar minden ShellContent eleméből egy fül lesz. -->
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:MovieShelf"
+       x:Class="MovieShelf.AppShell">
+
+    <TabBar>
+
+        <ShellContent Title="Filmek"
+                      ContentTemplate="{DataTemplate local:MoviesPage}" />
+
+        <ShellContent Title="Statisztika"
+                      ContentTemplate="{DataTemplate local:StatsPage}" />
+
+    </TabBar>
+
+</Shell>

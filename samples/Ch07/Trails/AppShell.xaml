@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 7.5 feladat: Túrák. Két fül: a lista és az új túra űrlapja. -->
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:Trails"
+       x:Class="Trails.AppShell">
+
+    <TabBar>
+
+        <ShellContent Title="Túrák"
+                      ContentTemplate="{DataTemplate local:TrailsPage}" />
+
+        <ShellContent Title="Új túra"
+                      ContentTemplate="{DataTemplate local:AddTrailPage}" />
+
+    </TabBar>
+
+</Shell>

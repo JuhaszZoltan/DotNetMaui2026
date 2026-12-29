@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 6.3 feladat: egy film adatai. A feliratokat a kód tölti ki, amikor az oldal megkapja a
+     filmet. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MovieShelf.MovieDetailsPage"
+             Title="Részletek">
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="24" Spacing="12">
+
+            <Label x:Name="titleLabel"
+                   FontSize="28"
+                   FontAttributes="Bold" />
+
+            <Label x:Name="infoLabel"
+                   TextColor="Gray" />
+
+            <Label x:Name="ratingLabel"
+                   FontSize="22" />
+
+            <Label x:Name="noteLabel" />
+
+            <Button Text="Törlés a polcról"
+                    BackgroundColor="DarkRed"
+                    Margin="0,24,0,0"
+                    Clicked="OnDeleteClicked" />
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

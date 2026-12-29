@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 4.1 és 4.5 feladat: Bevásárlólista, mentéssel. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingList.MainPage"
+             Title="Bevásárlólista">
+
+    <Grid Padding="16"
+          RowDefinitions="Auto,*,Auto"
+          ColumnDefinitions="*,Auto"
+          RowSpacing="12"
+          ColumnSpacing="8">
+
+        <Entry Grid.Row="0" Grid.Column="0"
+               x:Name="itemEntry"
+               Placeholder="mit vegyünk?" />
+        <Button Grid.Row="0" Grid.Column="1"
+                Text="Hozzáad"
+                Clicked="OnAddClicked" />
+
+        <!-- A csillagos sorban áll: a felső és az alsó sor közötti teljes helyet megkapja. -->
+        <CollectionView Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                        x:Name="itemsCollectionView"
+                        SelectionMode="Single" />
+
+        <Label Grid.Row="2" Grid.Column="0"
+               x:Name="countLabel"
+               Text="A lista üres."
+               VerticalOptions="Center" />
+        <Button Grid.Row="2" Grid.Column="1"
+                Text="Töröl"
+                Clicked="OnDeleteClicked" />
+
+    </Grid>
+
+</ContentPage>

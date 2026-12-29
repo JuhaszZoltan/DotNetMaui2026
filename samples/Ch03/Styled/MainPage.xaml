@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 3.5 feladat: Egységes kinézet. A háttér színe a telefon világos vagy sötét témáját
+     követi. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Styled.MainPage"
+             Title="Bejelentkezés"
+             BackgroundColor="{AppThemeBinding Light=White, Dark=#1B2330}">
+
+    <ContentPage.Resources>
+
+        <!-- A márkaszín egyetlen helyen: a stílusok a nevével hivatkoznak rá. -->
+        <Color x:Key="BrandColor">#14506B</Color>
+
+        <!-- Névvel ellátott stílus: a vezérlőn kérni kell. -->
+        <Style x:Key="TitleStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="28" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor"
+                    Value="{AppThemeBinding Light={StaticResource BrandColor}, Dark=#8CC8E0}" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+        </Style>
+
+        <!-- Név nélküli stílus: az oldal minden gombjára magától érvényes. -->
+        <Style TargetType="Button">
+            <Setter Property="BackgroundColor" Value="{StaticResource BrandColor}" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="22" />
+            <Setter Property="HeightRequest" Value="44" />
+        </Style>
+
+    </ContentPage.Resources>
+
+    <VerticalStackLayout Padding="24" Spacing="14">
+
+        <Label Text="Üdv újra!"
+               Style="{StaticResource TitleStyle}" />
+
+        <Entry Placeholder="e-mail" Keyboard="Email" />
+        <Entry Placeholder="jelszó" IsPassword="True" />
+
+        <Button Text="Belépés" />
+        <Button Text="Regisztráció" />
+
+    </VerticalStackLayout>
+
+</ContentPage>

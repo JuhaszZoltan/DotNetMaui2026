@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 2.2 feladat: Számláló. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Counter.MainPage"
+             Title="Számláló">
+
+    <VerticalStackLayout Padding="30" Spacing="20">
+
+        <!-- Csak ez a vezérlő kap nevet, mert a kód csak ezt írja át. -->
+        <Label x:Name="countLabel"
+               Text="0"
+               FontSize="64"
+               HorizontalOptions="Center" />
+
+        <!-- Az esemény mindig az elem utolsó attribútuma (az okát a 2.4 feladat mondja el). -->
+        <Button Text="Koppints ide!"
+                Clicked="OnCountClicked" />
+
+        <Button Text="Nullázás"
+                Clicked="OnResetClicked" />
+
+    </VerticalStackLayout>
+
+</ContentPage>

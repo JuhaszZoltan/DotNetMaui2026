@@ -47,11 +47,13 @@ Az A függelék az összes megfeleltetést egy táblázatban adja.
 - Ahol a jegyzet szokást vagy eszközt vált, ott az **„Eddig így volt, innentől így lesz”** rész megmutatja a régit és az újat egymás mellett, és megmondja, miért éri meg váltani.
 - Minden feladat **egy-két új elemet** hoz, minden más már ismert. A feladatok hétköznapi helyzetekről szólnak, matematika alig van bennük.
 
-**Miért van itt kód, ha a WinForms-gyűjteményben nem volt?** WinFormsban a felületet a tervező (Designer) rajzolta meg helyetted. MAUI-ban nincs tervező: a felület leírását te gépeled be. Ezért a vezetett feladatokban a felület teljes XAML-kódja szerepel, a C# kódból pedig az, ami új. A fejezetek végén a **Gyakorló feladatok** már kód nélkül állnak.
+**Miért van itt kód, ha a WinForms-gyűjteményben nem volt?** WinFormsban a felületet a tervező (Designer) rajzolta meg helyetted. MAUI-ban nincs tervező: a felület leírását te gépeled be. Ezért a vezetett feladatokban a felület XAML-kódja végig szerepel, a C# kódból pedig az, ami új. A hosszabb oldalak két-három darabban következnek, magyarázattal; a darabok egymás után, ugyanabba a fájlba kerülnek. A fejezetek végén a **Gyakorló feladatok** már kód nélkül állnak.
 
 **Milyen eszközökkel?** Visual Studio 2026, .NET 10, Android emulátor. A 01–08. fejezethez külön telepítendő csomag (NuGet package) nem kell; a 09. fejezet egyet használ, a CommunityToolkit.Mvvm csomagot.
 
-**Honnan vannak az adatfájlok?** Két feladathoz (4.3 és 9.2) kész adatfájl tartozik. A jegyzet [kiadási oldaláról](https://github.com/JuhaszZoltan/DotNetMaui2026/releases/latest) töltheted le: a PDF mellett ott van a `DotNetMauiFiles2026ByJZ` kezdetű zip fájl, benne a `data` mappa.
+**Hol van a teljes kód?** Minden vezetett feladat kész appja ott van a repó [`samples`](samples) mappájában: megnyitható, futtatható projekt, magyarázó megjegyzésekkel. A feladatok végén az **„A teljes kód”** sor mutat rá, fájlnévvel és sorszámmal. Előbb a saját appodat írd meg a jegyzet alapján, és akkor nyisd meg a mintát, ha elakadtál, vagy ha kész vagy, és össze akarod hasonlítani a kettőt. A gyakorló feladatokhoz nincs kész megoldás.
+
+**Honnan töltheted le a fájlokat?** A jegyzet [kiadási oldaláról](https://github.com/JuhaszZoltan/DotNetMaui2026/releases/latest): a PDF mellett két zip fájl van. A `DotNetMauiFiles2026ByJZ` kezdetűben a `data` mappa van, a 4.3 és a 9.2 feladat adatfájljaival; a `DotNetMauiSamples2026ByJZ` kezdetűben a `samples` mappa.
 
 **Elnevezés, tiszta kód.** Beszédes, angol nevek; a felületen megjelenő szöveg magyar. A vezérlők neve a Microsoft mai szokását követi: a típus a név végén áll, kiírva (`saveButton`, `resultLabel`), az eseménykezelőké `On` szóval kezdődik (`OnSaveClicked`). Ez más, mint amit Windows Formsban megszoktál (`btnSave`, `btnSave_Click`); a váltás okát a 02. fejezet „Eddig így volt, innentől így lesz” része mondja el. Sorszámozott név (`button1`, `label2`) nincs.
 
@@ -87,8 +89,9 @@ Egy feladat felépítése:
 3. **Új elem**: amit ebben a feladatban tanulsz.
 4. **Felület**: a képernyő XAML-kódja. Gépeld be, ne másold: a szerkesztő kiegészíti, amit elkezdesz, és közben megjegyzed.
 5. **Működés**: lépésről lépésre, mit csináljon a kód.
-6. **Ellenőrizd**: próbáld ki ezeket az eseteket. Ha mind jól működik, kész vagy.
-7. **Továbbfejlesztési lehetőségek**: ötletek az app bővítésére, ha maradt időd.
+6. **A teljes kód**: hivatkozás a kész projektre a `samples` mappában.
+7. **Ellenőrizd**: próbáld ki ezeket az eseteket. Ha mind jól működik, kész vagy.
+8. **Továbbfejlesztési lehetőségek**: ötletek az app bővítésére, ha maradt időd.
 
 ### A UI-vázlatok jelölései
 
@@ -297,6 +300,8 @@ public partial class MainPage : ContentPage
 
 2. Indítsd el az appot az emulátoron.
 3. Futás közben írd át a XAML-ben az első `Label` szövegét a saját nevedre, és mentsd el a fájlt (Ctrl+S). Figyeld az emulátort.
+
+**A teljes kód:** [`samples/Ch01/Hello`](samples/Ch01/Hello), benne: [`MainPage.xaml`](samples/Ch01/Hello/MainPage.xaml), [`MainPage.xaml.cs`](samples/Ch01/Hello/MainPage.xaml.cs).
 
 **Ellenőrizd:**
 
@@ -557,6 +562,8 @@ public partial class MainPage : ContentPage
 
 > **Tipp:** az eseménykezelőt nem kell fejből begépelned. Amikor a XAML-ben az esemény nevét és az egyenlőségjelet beírod, a Visual Studio felkínálja a `<New Event Handler>` sort: ha ezt választod, létrehozza az üres metódust a code-behind fájlban. A nevet, amelyet ad, írd át a fenti forma szerint a XAML-ben és a kódban is.
 
+**A teljes kód:** [`samples/Ch02/Counter`](samples/Ch02/Counter), benne: [`MainPage.xaml`](samples/Ch02/Counter/MainPage.xaml), [`MainPage.xaml.cs`](samples/Ch02/Counter/MainPage.xaml.cs).
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -706,6 +713,8 @@ private async void OnClearClicked(object? sender, EventArgs e)
 }
 ```
 
+**A teljes kód:** [`samples/Ch02/Greeter`](samples/Ch02/Greeter), benne: [`MainPage.xaml`](samples/Ch02/Greeter/MainPage.xaml), [`MainPage.xaml.cs`, 10–23. sor](samples/Ch02/Greeter/MainPage.xaml.cs#L10-L23).
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -835,6 +844,8 @@ private void UpdateResult()
 }
 ```
 
+**A teljes kód:** [`samples/Ch02/Tip`](samples/Ch02/Tip), benne: [`MainPage.xaml`](samples/Ch02/Tip/MainPage.xaml), [`MainPage.xaml.cs`, 21–40. sor](samples/Ch02/Tip/MainPage.xaml.cs#L21-L40).
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -885,6 +896,8 @@ private void UpdateResult()
 
 **Felület:** új projekt `PizzaOrder` néven.
 
+A `MainPage.xaml` három darabban következik; a darabok egymás után, ugyanabba a fájlba kerülnek. Az eleje a méretválasztó:
+
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -897,7 +910,11 @@ private void UpdateResult()
         <Picker x:Name="sizePicker"
                 Title="Válassz méretet!"
                 SelectedIndexChanged="OnOrderChanged" />
+```
 
+Utána három vízszintes sor: a sajt jelölőnégyzete, a kiszállítás kapcsolója és a darabszám léptetője, mindegyik mellett a felirata. A léptető 1 és 10 között egyesével lép.
+
+```xml
         <HorizontalStackLayout Spacing="10">
             <CheckBox x:Name="cheeseCheckBox"
                       CheckedChanged="OnOrderChanged" />
@@ -922,7 +939,11 @@ private void UpdateResult()
                    Text="1 db"
                    VerticalOptions="Center" />
         </HorizontalStackLayout>
+```
 
+A végén a fizetendő összeg és a gomb. A gomb letiltva indul, mert méret nélkül nem lehet rendelni.
+
+```xml
         <Label x:Name="totalLabel"
                Text="Válassz méretet!"
                FontSize="24" />
@@ -1019,6 +1040,8 @@ private async void OnOrderClicked(object? sender, EventArgs e)
 }
 ```
 
+**A teljes kód:** [`samples/Ch02/PizzaOrder`](samples/Ch02/PizzaOrder), benne: [`MainPage.xaml`](samples/Ch02/PizzaOrder/MainPage.xaml), [`MainPage.xaml.cs`, 26–61. sor](samples/Ch02/PizzaOrder/MainPage.xaml.cs#L26-L61).
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -1061,6 +1084,8 @@ private async void OnOrderClicked(object? sender, EventArgs e)
 
 **Felület:** új projekt `RockPaperScissors` néven. A gombok feliratában emoji is van: ezek ugyanolyan karakterek, mint a betűk. Windowson a `Win` + `.` billentyűkkel szúrhatod be őket.
 
+A `MainPage.xaml` első fele a három választógomb:
+
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -1084,7 +1109,11 @@ private async void OnOrderClicked(object? sender, EventArgs e)
         <Button x:Name="scissorsButton"
                 Text="✌ Olló"
                 Clicked="OnScissorsClicked" />
+```
 
+A folytatása az eredmény. A gép választásának és az eredménynek a felirata üresen indul, a kód ír beléjük; az *Új játék* gomb rejtve van.
+
+```xml
         <Label x:Name="computerLabel"
                HorizontalOptions="Center" />
 
@@ -1108,7 +1137,17 @@ private async void OnOrderClicked(object? sender, EventArgs e)
 
 **Működés:**
 
-1. A három választás sorszáma 0 (kő), 1 (papír) és 2 (olló). A három gomb eseménykezelője csak annyit tesz, hogy a saját sorszámával meghívja a `Play()` metódust.
+1. A mezők az osztály elején állnak: hány győzelemig tart a játék, a három választás neve és a két számláló. A választás sorszáma 0 (kő), 1 (papír) vagy 2 (olló), ez egyben a neve indexe a tömbben.
+
+```csharp
+const int WinsNeeded = 3;
+
+string[] names = { "kő", "papír", "olló" };
+int playerWins = 0;
+int computerWins = 0;
+```
+
+2. A három gomb eseménykezelője csak annyit tesz, hogy a saját sorszámával meghívja a `Play()` metódust.
 
 ```csharp
 private void OnRockClicked(object? sender, EventArgs e)
@@ -1127,7 +1166,7 @@ private void OnScissorsClicked(object? sender, EventArgs e)
 }
 ```
 
-2. A `Play()` sorsol a gépnek, eldönti az eredményt, színnel is jelzi, frissíti az állást, és megnézi, vége van-e a játéknak.
+3. A `Play()` sorsol a gépnek, eldönti az eredményt, színnel is jelzi, frissíti az állást, és megnézi, vége van-e a játéknak.
 
 ```csharp
 private void Play(int player)
@@ -1167,7 +1206,7 @@ private void Play(int player)
 }
 ```
 
-3. A `SetGameOver()` egy helyen kapcsolja át a négy gombot. Az *Új játék* gomb nulláz, és visszakapcsol.
+4. A `SetGameOver()` egy helyen kapcsolja át a négy gombot. Az *Új játék* gomb nulláz, és visszakapcsol.
 
 ```csharp
 private void SetGameOver(bool isOver)
@@ -1189,7 +1228,7 @@ private void OnNewGameClicked(object? sender, EventArgs e)
 }
 ```
 
-A mezők az osztály elején állnak: `const int WinsNeeded = 3;`, a `names` tömb a három választás nevével (`"kő"`, `"papír"`, `"olló"`), valamint a `playerWins` és a `computerWins` számláló.
+**A teljes kód:** [`samples/Ch02/RockPaperScissors`](samples/Ch02/RockPaperScissors), benne: [`MainPage.xaml`](samples/Ch02/RockPaperScissors/MainPage.xaml), [`MainPage.xaml.cs`, 35–70. sor](samples/Ch02/RockPaperScissors/MainPage.xaml.cs#L35-L70).
 
 **Ellenőrizd:**
 
@@ -1283,6 +1322,8 @@ Három tárolóval szinte minden képernyő megépíthető:
 
 **Felület:** új projekt `BusinessCard` néven.
 
+A `MainPage.xaml` eleje a kép és a két középre igazított felirat:
+
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -1302,7 +1343,11 @@ Három tárolóval szinte minden képernyő megépíthető:
 
         <Label Text="szoftverfejlesztő és -tesztelő tanuló"
                HorizontalOptions="Center" />
+```
 
+Alatta a keretes doboz. A `Border` elemnek egyetlen gyereke lehet, ezért a három sort egy `VerticalStackLayout` fogja össze, a sorokon belül pedig egy-egy `HorizontalStackLayout` teszi egymás mellé a jelet és a szöveget. A `Margin="0,20,0,0"` csak fölül hagy helyet.
+
+```xml
         <Border Padding="16"
                 Margin="0,20,0,0"
                 StrokeShape="RoundRectangle 12">
@@ -1334,6 +1379,8 @@ Három tárolóval szinte minden képernyő megépíthető:
 ```
 
 **Működés:** a code-behind fájlban a sablon gombjának kódját töröld ki; más teendő nincs.
+
+**A teljes kód:** [`samples/Ch03/BusinessCard`](samples/Ch03/BusinessCard), benne: [`MainPage.xaml`](samples/Ch03/BusinessCard/MainPage.xaml).
 
 **Ellenőrizd:**
 
@@ -1457,6 +1504,8 @@ private async void OnLoginClicked(object? sender, EventArgs e)
 
 > **Fontos:** ez az app senkit nem léptet be, csak a bevitel formáját ellenőrzi. Valódi alkalmazásban a jelszót a szerver ellenőrzi, az app csak elküldi neki (07. fejezet). Jelszót soha ne írj bele a program kódjába.
 
+**A teljes kód:** [`samples/Ch03/Login`](samples/Ch03/Login), benne: [`MainPage.xaml`](samples/Ch03/Login/MainPage.xaml), [`MainPage.xaml.cs`, 10–34. sor](samples/Ch03/Login/MainPage.xaml.cs#L10-L34).
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -1498,6 +1547,8 @@ private async void OnLoginClicked(object? sender, EventArgs e)
 
 **Felület:** új projekt `Calculator` néven. Öt sor és négy oszlop, mind csillagos: a rács kitölti a képernyőt, a gombok egyforma szélesek. A kijelző sora kétszer olyan magas (`2*`), és mind a négy oszlopot elfoglalja.
 
+A rács és a kijelző:
+
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -1517,7 +1568,11 @@ private async void OnLoginClicked(object? sender, EventArgs e)
                FontSize="56"
                HorizontalOptions="End"
                VerticalOptions="End" />
+```
 
+A tizenhat gomb ugyanebbe a rácsba kerül, soronként négy. A tíz számgomb egyetlen közös eseménykezelőt kap, a négy műveleti gomb szintén egyet:
+
+```xml
         <Button Grid.Row="1" Grid.Column="0" Text="7" Clicked="OnDigitClicked" />
         <Button Grid.Row="1" Grid.Column="1" Text="8" Clicked="OnDigitClicked" />
         <Button Grid.Row="1" Grid.Column="2" Text="9" Clicked="OnDigitClicked" />
@@ -1638,6 +1693,8 @@ private void Calculate()
 
 A kijelző szövegét a `long.TryParse()` alakítja számmá: ha a kijelzőn éppen a *Hiba* szó áll, az eredmény 0 lesz, és az app nem áll le.
 
+**A teljes kód:** [`samples/Ch03/Calculator`](samples/Ch03/Calculator), benne: [`MainPage.xaml`](samples/Ch03/Calculator/MainPage.xaml), [`MainPage.xaml.cs`, 63–89. sor](samples/Ch03/Calculator/MainPage.xaml.cs#L63-L89).
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -1683,6 +1740,8 @@ A kijelző szövegét a `long.TryParse()` alakítja számmá: ha a kijelzőn ép
 
 **Felület:** új projekt `Registration` néven.
 
+A `MainPage.xaml` gyökéreleme alatt a `ScrollView` áll, és minden mező azon belül van. Az első négy mező a 3.2 feladatból ismerős:
+
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -1705,7 +1764,11 @@ A kijelző szövegét a `long.TryParse()` alakítja számmá: ha a kijelzőn ép
 
             <Label Text="Jelszó még egyszer" />
             <Entry x:Name="passwordAgainEntry" IsPassword="True" />
+```
 
+A folytatás a dátumválasztó, a többsoros mező, a feltételek kapcsolója és a gomb:
+
+```xml
             <Label Text="Születési dátum" />
             <DatePicker x:Name="birthdayDatePicker"
                         HorizontalOptions="Start" />
@@ -1771,6 +1834,8 @@ private async void OnRegisterClicked(object? sender, EventArgs e)
     await DisplayAlertAsync("Kész", $"Üdv, {nameEntry.Text!.Trim()}!", "Rendben");
 }
 ```
+
+**A teljes kód:** [`samples/Ch03/Registration`](samples/Ch03/Registration), benne: [`MainPage.xaml`](samples/Ch03/Registration/MainPage.xaml), [`MainPage.xaml.cs`, 12–45. sor](samples/Ch03/Registration/MainPage.xaml.cs#L12-L45).
 
 **Ellenőrizd:**
 
@@ -1883,6 +1948,8 @@ A cím színe ezért a stílusban is kétféle: a sötét kékeszöld fehér há
 > **Figyelem:** a név nélküli stílus **leváltja** a sablon gombstílusát, nem kiegészíti. Amit a sablon beállított, és te nem adsz meg újra, az elvész: például a gomb belső margója, és az is, hogy a gomb elszürkül, amikor a kód futás közben letiltja (`IsEnabled = false`).
 
 > **Az egész appra érvényes stílusok.** Amit a `ContentPage.Resources` elembe írsz, az csak azon az egy oldalon él. A projekt `Resources\Styles` mappájában két fájl van: a `Colors.xaml` az app színeit, a `Styles.xaml` az összes vezérlő alapstílusát tartalmazza. Amit ott írsz át, az **minden oldalon** megváltozik. Nyisd meg a `Colors.xaml` fájlt, és keresd meg a `Primary` nevű színt: ettől lilák a sablon gombjai.
+
+**A teljes kód:** [`samples/Ch03/Styled`](samples/Ch03/Styled), benne: [`MainPage.xaml`, 10–32. sor](samples/Ch03/Styled/MainPage.xaml#L10-L32).
 
 **Ellenőrizd:**
 
@@ -2068,6 +2135,8 @@ private void UpdateCount()
 
 Figyeld meg: a kód sehol nem nyúl az `itemsCollectionView` tartalmához. Csak az `items` gyűjteményt módosítja, a képernyő magától frissül.
 
+**A teljes kód:** [`samples/Ch04/ShoppingList`](samples/Ch04/ShoppingList), benne: [`MainPage.xaml`](samples/Ch04/ShoppingList/MainPage.xaml), [`MainPage.xaml.cs`](samples/Ch04/ShoppingList/MainPage.xaml.cs) (a 4.5 feladat utáni állapot, tehát a fájlba mentés is benne van).
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -2228,6 +2297,8 @@ private async void OnDishesSelectionChanged(object? sender, SelectionChangedEven
 
 A kijelölés megszüntetése (`SelectedItem = null`) maga is kiváltja a `SelectionChanged` eseményt: ezért kell a metódus elején a `null` vizsgálat.
 
+**A teljes kód:** [`samples/Ch04/MenuCard`](samples/Ch04/MenuCard), benne: [`Dish.cs`](samples/Ch04/MenuCard/Dish.cs), [`MainPage.xaml`](samples/Ch04/MenuCard/MainPage.xaml) (a 4.4 feladat utáni állapot, tehát a fájlból töltés és a keresés is benne van).
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -2289,7 +2360,7 @@ A kijelölés megszüntetése (`SelectedItem = null`) maga is kiváltja a `Selec
 > await LoadDishesAsync();
 > ```
 
-**Adatfájl:** `dishes.csv`, UTF-8 kódolású, az első sora fejléc, az elválasztó vessző. A jegyzet [kiadási oldaláról](https://github.com/JuhaszZoltan/DotNetMaui2026/releases/latest) letölthető zip fájl `data` mappájában találod; másold a projekt `Resources\Raw` mappájába.
+**Adatfájl:** [`dishes.csv`](data/dishes.csv), UTF-8 kódolású, az első sora fejléc, az elválasztó vessző. A [kiadási oldalról](https://github.com/JuhaszZoltan/DotNetMaui2026/releases/latest) letölthető `DotNetMauiFiles…` zip fájl `data` mappájában is ott van; másold a projekt `Resources\Raw` mappájába.
 
 ```text
 name,category,price,vegetarian
@@ -2357,6 +2428,8 @@ private async Task LoadDishesAsync()
 ```
 
 A sor végéről a `Trim()` levágja a sortörés maradékát: a Windowson készült szövegfájlban a sorok végén két karakter áll (`\r\n`), és a `Split('\n')` csak az egyiket távolítja el.
+
+**A teljes kód:** [`samples/Ch04/MenuCard`](samples/Ch04/MenuCard), benne: [`MainPage.xaml.cs`, 77–100. sor](samples/Ch04/MenuCard/MainPage.xaml.cs#L77-L100) (a 4.4 feladat utáni állapot).
 
 **Ellenőrizd:**
 
@@ -2527,6 +2600,8 @@ A `Contains()` második paramétere miatt a keresés nem különbözteti meg a k
 >
 > Angol beállítással minden változat ugyanazt adja, ezért ez a hiba könnyen rejtve marad, amíg az app magyar beállítású készülékre nem kerül. Magyar nyelvű Windowson egy konzolos programban is kipróbálhatod.
 
+**A teljes kód:** [`samples/Ch04/MenuCard`](samples/Ch04/MenuCard), benne: [`MainPage.xaml`](samples/Ch04/MenuCard/MainPage.xaml), [`MainPage.xaml.cs`, 42–59. sor](samples/Ch04/MenuCard/MainPage.xaml.cs#L42-L59).
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -2642,6 +2717,8 @@ SaveItems();
 Preferences.Set(LastItemKey, $"legutóbb: {item}");
 ```
 
+**A teljes kód:** [`samples/Ch04/ShoppingList`](samples/Ch04/ShoppingList), benne: [`MainPage.xaml.cs`, 25–44. sor](samples/Ch04/ShoppingList/MainPage.xaml.cs#L25-L44).
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -2755,6 +2832,8 @@ Ez a fejezet elvontabb az eddigieknél. Nem baj, ha elsőre nem áll össze mind
 ```
 
 > **Figyelj a sorrendre:** a `Slider` elemnél előbb a `Maximum`, aztán a `Minimum`, és a kettő után a `Value` álljon. A csúszka alapértelmezett felső határa 1: ha a `Minimum="10"` vagy a `Value="24"` fut le előbb, az érték egy pillanatra kívül esik a határokon. A MAUI mai változatai ezt helyrehozzák, a régebbiekben viszont hibát vagy rossz kezdőértéket okozhat.
+
+**A teljes kód:** [`samples/Ch05/FontPreview`](samples/Ch05/FontPreview), benne: [`MainPage.xaml`](samples/Ch05/FontPreview/MainPage.xaml).
 
 **Ellenőrizd:**
 
@@ -2949,6 +3028,8 @@ Kövesd végig, mi történik, amikor a felhasználó elhúzza a távolság csú
 2. a `set` ág kerekít, eltárolja az értéket, és kétszer kiváltja a `PropertyChanged` eseményt: a `Distance` és a `Cost` nevével;
 3. a képernyő újra kiolvassa a két tulajdonságot, és frissíti a hozzájuk kötött feliratokat. A csúszka is visszakapja a kerekített értéket, ezért ugrál tízesével.
 
+**A teljes kód:** [`samples/Ch05/FuelCost`](samples/Ch05/FuelCost), benne: [`FuelViewModel.cs`](samples/Ch05/FuelCost/FuelViewModel.cs), [`MainPage.xaml`](samples/Ch05/FuelCost/MainPage.xaml).
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -3070,6 +3151,8 @@ A `MainPage.xaml`:
 
 **Működés:** a code-behind fájlban a konstruktor két sora: `InitializeComponent();` és `BindingContext = new CounterViewModel();`. Más kód nincs benne.
 
+**A teljes kód:** [`samples/Ch05/CounterMvvm`](samples/Ch05/CounterMvvm), benne: [`CounterViewModel.cs`](samples/Ch05/CounterMvvm/CounterViewModel.cs), [`MainPage.xaml`](samples/Ch05/CounterMvvm/MainPage.xaml).
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -3182,7 +3265,7 @@ private void RemoveDone()
 }
 ```
 
-A `MainPage.xaml`. A lista `ItemsSource` tulajdonsága is kötés. A sablonban az `x:DataType` már a `TodoItem`: a sablonon belül a `{Binding}` az aktuális teendő tulajdonságait látja. Az `Entry` elem `ReturnCommand` tulajdonsága a billentyűzet *Kész* gombjára futtatja a parancsot.
+A `MainPage.xaml` eleje a beviteli sor. Az `Entry` elem `ReturnCommand` tulajdonsága a billentyűzet *Kész* gombjára futtatja a parancsot, tehát ugyanazt, amit a *Hozzáad* gomb.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -3206,7 +3289,11 @@ A `MainPage.xaml`. A lista `ItemsSource` tulajdonsága is kötés. A sablonban a
         <Button Grid.Row="0" Grid.Column="1"
                 Text="Hozzáad"
                 Command="{Binding AddCommand}" />
+```
 
+Középen a lista; az `ItemsSource` tulajdonsága is kötés. A sablonban az `x:DataType` már a `TodoItem`: a sablonon belül a `{Binding}` az aktuális teendő tulajdonságait látja.
+
+```xml
         <CollectionView Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
                         ItemsSource="{Binding Items}">
             <CollectionView.ItemTemplate>
@@ -3219,7 +3306,11 @@ A `MainPage.xaml`. A lista `ItemsSource` tulajdonsága is kötés. A sablonban a
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
+```
 
+Alul az összegzés és a törlés gombja:
+
+```xml
         <Label Grid.Row="2" Grid.Column="0"
                Text="{Binding Summary}"
                VerticalOptions="Center" />
@@ -3235,6 +3326,8 @@ A `MainPage.xaml`. A lista `ItemsSource` tulajdonsága is kötés. A sablonban a
 **Működés:** a code-behind fájlban a konstruktor két sora: `InitializeComponent();` és `BindingContext = new TodoViewModel();`.
 
 A jelölőnégyzet kétirányú kötése a teendő `IsDone` tulajdonságába írja a pipát. A `TodoItem` osztálynak nem kell `INotifyPropertyChanged`, mert az értékét csak a képernyő változtatja, a kód nem.
+
+**A teljes kód:** [`samples/Ch05/Todo`](samples/Ch05/Todo), benne: [`TodoViewModel.cs`](samples/Ch05/Todo/TodoViewModel.cs), [`MainPage.xaml`](samples/Ch05/Todo/MainPage.xaml).
 
 **Ellenőrizd:**
 
@@ -3341,6 +3434,8 @@ A 06–08. fejezet appjai újra eseménykezelőkkel, a code-behind fájlban kés
 ```
 
 **Működés:** ebben a feladatban nincs C# kód. A füleket a `Shell` kezeli: ha a felhasználó egy fülre koppint, megjeleníti a hozzá tartozó oldalt.
+
+**A teljes kód:** [`samples/Ch06/MovieShelf`](samples/Ch06/MovieShelf), benne: [`AppShell.xaml`](samples/Ch06/MovieShelf/AppShell.xaml) (a 6.4 feladat utáni állapot, a filmpolc mind a négy lépésével).
 
 **Ellenőrizd:**
 
@@ -3462,7 +3557,7 @@ public static void Save()
 }
 ```
 
-A `MoviesPage.xaml` egy lista a 4.2 feladatból ismert módon, saját sablonnal. A kijelölést (`SelectionMode`) már most bekapcsoljuk, a következő feladatban lesz szerepe. Az `EmptyView` azt adja meg, mi látsszon, ha a lista üres.
+A `MoviesPage.xaml` egy lista a 4.2 feladatból ismert módon, saját sablonnal. A kijelölést (`SelectionMode`) már most bekapcsoljuk, a következő feladatban lesz szerepe.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -3500,7 +3595,11 @@ A `MoviesPage.xaml` egy lista a 4.2 feladatból ismert módon, saját sablonnal.
 
             </DataTemplate>
         </CollectionView.ItemTemplate>
+```
 
+Az `EmptyView` azt adja meg, mi látsszon, ha a lista üres:
+
+```xml
         <CollectionView.EmptyView>
             <Label Text="Még nincs film a polcon."
                    Padding="16"
@@ -3582,6 +3681,8 @@ protected override void OnAppearing()
         .ToList();
 }
 ```
+
+**A teljes kód:** [`samples/Ch06/MovieShelf`](samples/Ch06/MovieShelf), benne: [`MovieStore.cs`](samples/Ch06/MovieShelf/MovieStore.cs), [`MoviesPage.xaml`](samples/Ch06/MovieShelf/MoviesPage.xaml), [`StatsPage.xaml.cs`](samples/Ch06/MovieShelf/StatsPage.xaml.cs) (a 6.4 feladat utáni állapot, a részletekkel és az űrlappal együtt).
 
 **Ellenőrizd:**
 
@@ -3755,6 +3856,8 @@ private async void OnDeleteClicked(object? sender, EventArgs e)
 
    A listát nem kell frissíteni: az `ObservableCollection<T>` szól a `CollectionView` vezérlőnek, hogy egy elem eltűnt.
 
+**A teljes kód:** [`samples/Ch06/MovieShelf`](samples/Ch06/MovieShelf), benne: [`MoviesPage.xaml.cs`, 15–36. sor](samples/Ch06/MovieShelf/MoviesPage.xaml.cs#L15-L36), [`MovieDetailsPage.xaml`](samples/Ch06/MovieShelf/MovieDetailsPage.xaml), [`MovieDetailsPage.xaml.cs`](samples/Ch06/MovieShelf/MovieDetailsPage.xaml.cs) (a 6.4 feladat utáni állapot).
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -3815,7 +3918,7 @@ private async void OnDeleteClicked(object? sender, EventArgs e)
 </ContentPage.ToolbarItems>
 ```
 
-Vegyél fel új oldalt `AddMoviePage` néven. Minden vezérlője ismerős a 02–03. fejezetből; a csúszkánál a `Maximum` megint megelőzi a `Minimum` tulajdonságot (5.1 feladat).
+Vegyél fel új oldalt `AddMoviePage` néven. Minden vezérlője ismerős a 02–03. fejezetből. A gyökérelem utolsó attribútuma teszi modálissá:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -3842,7 +3945,11 @@ Vegyél fel új oldalt `AddMoviePage` néven. Minden vezérlője ismerős a 02�
 
             <Picker x:Name="genrePicker"
                     Title="műfaj" />
+```
 
+A folytatás az értékelés csúszkája, a megjegyzés és a két gomb. A csúszkánál a `Maximum` megint megelőzi a `Minimum` tulajdonságot (5.1 feladat). A gombok egy kétoszlopos rácsban állnak, így egyforma szélesek.
+
+```xml
             <Label x:Name="ratingLabel"
                    Text="Értékelés: 5/10" />
             <Slider x:Name="ratingSlider"
@@ -3948,6 +4055,8 @@ private async void OnCancelClicked(object? sender, EventArgs e)
 ```
 
    Miért van a címnél és a megjegyzésnél `Replace()`? A fájlban a pontosvessző választja el a mezőket, és egy sor egy film. Ha a felhasználó pontosvesszőt vagy sortörést gépel, a mentett fájl a következő betöltésnél szétesne. Ezért a pontosvesszőt vesszőre, a sortörést szóközre cseréljük.
+
+**A teljes kód:** [`samples/Ch06/MovieShelf`](samples/Ch06/MovieShelf), benne: [`AddMoviePage.xaml`](samples/Ch06/MovieShelf/AddMoviePage.xaml), [`AddMoviePage.xaml.cs`, 21–64. sor](samples/Ch06/MovieShelf/AddMoviePage.xaml.cs#L21-L64).
 
 **Ellenőrizd:**
 
@@ -4096,6 +4205,8 @@ private async void OnAsyncClicked(object? sender, EventArgs e)
     statusLabel.Text = "Kész (jól).";
 }
 ```
+
+**A teljes kód:** [`samples/Ch07/SlowButton`](samples/Ch07/SlowButton), benne: [`MainPage.xaml.cs`](samples/Ch07/SlowButton/MainPage.xaml.cs).
 
 **Ellenőrizd:**
 
@@ -4362,6 +4473,8 @@ private async void OnLoadClicked(object? sender, EventArgs e)
 }
 ```
 
+**A teljes kód:** [`samples/Ch07/Weather`](samples/Ch07/Weather), benne: [`WeatherService.cs`](samples/Ch07/Weather/WeatherService.cs), [`WeatherData.cs`](samples/Ch07/Weather/WeatherData.cs), [`WeatherCodes.cs`](samples/Ch07/Weather/WeatherCodes.cs) (a 7.4 feladat utáni állapot, az előrejelzéssel és a hibakezeléssel együtt).
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -4410,7 +4523,24 @@ Az emulátor a géped internetkapcsolatát használja. Ha a gépen nincs net, az
 }
 ```
 
-**Felület:** az előző feladat projektjét folytatod. A gomb helyére a címsor *Frissítés* gombja lép, a lap `Grid` lesz, hogy a lista megkapja a maradék helyet. A felső rész:
+**Felület:** az előző feladat projektjét folytatod. A gomb helyére a címsor *Frissítés* gombja lép, a lap `Grid` lesz, hogy a lista megkapja a maradék helyet. A gyökérelembe kell az `xmlns:local="clr-namespace:Weather"` sor (a sablon `x:DataType` értéke miatt). Az oldal eleje:
+
+```xml
+<ContentPage.ToolbarItems>
+    <ToolbarItem Text="Frissítés"
+                 Clicked="OnRefreshClicked" />
+</ContentPage.ToolbarItems>
+
+<Grid Padding="16"
+      RowDefinitions="Auto,Auto,Auto,*"
+      RowSpacing="8">
+
+    <Picker Grid.Row="0" x:Name="cityPicker"
+            Title="város"
+            SelectedIndexChanged="OnCitySelectedIndexChanged" />
+```
+
+Alatta a mostani időjárás:
 
 ```xml
 <Grid Grid.Row="1"
@@ -4429,7 +4559,7 @@ Az emulátor a géped internetkapcsolatát használja. Ha a gépen nincs net, az
 </Grid>
 ```
 
-A lista a `RefreshView` belsejében, a `Grid` csillagos sorában:
+A 2. sorban a forgó jelzés: `<ActivityIndicator Grid.Row="2" x:Name="loadingIndicator" />`. A lista a `RefreshView` belsejében, a `Grid` csillagos sorában:
 
 ```xml
 <RefreshView Grid.Row="3" x:Name="refreshView"
@@ -4463,8 +4593,6 @@ A lista a `RefreshView` belsejében, a `Grid` csillagos sorában:
 
 </RefreshView>
 ```
-
-A gyökérelembe kell az `xmlns:local="clr-namespace:Weather"` sor (a sablon `x:DataType` értéke miatt), a `Grid` sorai: `RowDefinitions="Auto,Auto,Auto,*"`. A város `Picker` eleme a 0., a forgó jelzés a 2. sorba kerül.
 
 **Működés:**
 
@@ -4604,6 +4732,8 @@ private void Show(WeatherResponse weather)
     }
 }
 ```
+
+**A teljes kód:** [`samples/Ch07/Weather`](samples/Ch07/Weather), benne: [`WeatherService.cs`, 31–48. sor](samples/Ch07/Weather/WeatherService.cs#L31-L48), [`MainPage.xaml`, 48–78. sor](samples/Ch07/Weather/MainPage.xaml#L48-L78) (a 7.4 feladat utáni állapot).
 
 **Ellenőrizd:**
 
@@ -4745,6 +4875,11 @@ private async Task LoadAsync()
             statusLabel.Text = $"Frissítve: {DateTime.Now:HH:mm}";
         }
     }
+```
+
+   A metódus második fele a négy kivétel és a `finally`. Az app egyik kivételnél sem áll le, hanem a mentett adatot mutatja; a forgó jelzést a `finally` siker és hiba után is kikapcsolja.
+
+```csharp
     catch (HttpRequestException)
     {
         ShowSaved(city, "A szerver nem érhető el.");
@@ -4786,6 +4921,8 @@ private void ShowSaved(City city, string problem)
 }
 ```
 
+**A teljes kód:** [`samples/Ch07/Weather`](samples/Ch07/Weather), benne: [`MainPage.xaml.cs`, 45–93. sor](samples/Ch07/Weather/MainPage.xaml.cs#L45-L93), [`WeatherService.cs`, 50–73. sor](samples/Ch07/Weather/WeatherService.cs#L50-L73).
+
 **Ellenőrizd:**
 
 A repülőgép üzemmódot az emulátoron így kapcsolod be: húzd le kétszer a képernyő tetejét, és koppints a repülő ikonra.
@@ -4819,7 +4956,7 @@ A repülőgép üzemmódot az emulátoron így kapcsolod be: húzd le kétszer a
 
 <p class="figure"><img src="img/ui_trails.svg" alt="Túrák: lista és új túra küldése" width="430"></p>
 
-**A szerver:** a `TrailsApi` nevű kész projektet az oktatódtól kapod (az ASP.NET-jegyzet `samples` mappájában van). Nyisd meg egy **második** Visual Studio ablakban, és indítsd el a `http` profillal, vagy a projekt mappájában add ki a `dotnet run` parancsot. Ellenőrizd a böngészőben: a `http://localhost:5080/api/trails` címen nyolc túra JSON-ja jelenik meg. Hogy egy ilyen API hogyan készül, azt az ASP.NET-jegyzet 02. fejezete (*Adatok memóriában: az első CRUD API*) mutatja be; a mobil kliens felőli oldalt a 8.3 feladata.
+**A szerver:** a kész projekt a [`samples/Ch07/TrailsApi`](samples/Ch07/TrailsApi) mappában van. Nyisd meg egy **második** Visual Studio ablakban, és indítsd el a `http` profillal, vagy a projekt mappájában add ki a `dotnet run` parancsot. Ellenőrizd a böngészőben: a `http://localhost:5080/api/trails` címen nyolc túra JSON-ja jelenik meg. Hogy egy ilyen API hogyan készül, azt az ASP.NET-jegyzet 02. fejezete (*Adatok memóriában: az első CRUD API*) mutatja be; a mobil kliens felőli oldalt a 8.3 feladata.
 
 | Kérés | Mit csinál? | Válasz |
 |---|---|---|
@@ -5102,7 +5239,7 @@ private async Task LoadAsync()
 }
 ```
 
-7. Az `AddTrailPage` gombja összeállítja a túrát, és elküldi. A hosszban a tizedesvesszőt pontra cseréli, és *invariant culture* szerint alakítja számmá, hogy `14,5` és `14.5` is jó legyen. (Angol nyelvű emulátoron a számbillentyűzet a vesszőt be sem engedi: ott ponttal írd.) **Az adatok ellenőrzését a szerverre bízza**: ha valami nem jó, a szerver üzenetét mutatja meg.
+7. Az `AddTrailPage` gombja először összeállítja a túrát. A hosszban a tizedesvesszőt pontra cseréli, és *invariant culture* szerint alakítja számmá, hogy `14,5` és `14.5` is jó legyen. (Angol nyelvű emulátoron a számbillentyűzet a vesszőt be sem engedi: ott ponttal írd.)
 
 ```csharp
 private async void OnSendClicked(object? sender, EventArgs e)
@@ -5122,26 +5259,35 @@ private async void OnSendClicked(object? sender, EventArgs e)
         LengthKm = length,
         IsCircular = circularSwitch.IsToggled,
     };
+```
 
-    sendButton.IsEnabled = false;
+   Utána elküldi. **Az adatok ellenőrzését a szerverre bízza**: ha valami nem jó, a szerver üzenetét mutatja meg. Amíg a kérés tart, a gomb le van tiltva, hogy ne lehessen kétszer elküldeni.
 
-    try
+```csharp
+sendButton.IsEnabled = false;
+
+try
+{
+    string error = await TrailService.AddAsync(trail);
+
+    if (error == "")
     {
-        string error = await TrailService.AddAsync(trail);
-
-        if (error == "")
-        {
-            await DisplayAlertAsync("Kész", $"Felvéve: {trail.Name}", "Rendben");
-            nameEntry.Text = "";
-            regionEntry.Text = "";
-            lengthEntry.Text = "";
-            circularSwitch.IsToggled = false;
-        }
-        else
-        {
-            await DisplayAlertAsync("A szerver válasza", error, "Rendben");
-        }
+        await DisplayAlertAsync("Kész", $"Felvéve: {trail.Name}", "Rendben");
+        nameEntry.Text = "";
+        regionEntry.Text = "";
+        lengthEntry.Text = "";
+        circularSwitch.IsToggled = false;
     }
+    else
+    {
+        await DisplayAlertAsync("A szerver válasza", error, "Rendben");
+    }
+}
+```
+
+   Végül a hibák, ugyanazok, mint a 7.4 feladatban. A `finally` a gombot minden esetben visszakapcsolja.
+
+```csharp
     catch (HttpRequestException)
     {
         await DisplayAlertAsync("Hiba", "A szerver nem érhető el.", "Rendben");
@@ -5165,6 +5311,8 @@ private async void OnSendClicked(object? sender, EventArgs e)
 }
 ```
 
+**A teljes kód:** [`samples/Ch07/Trails`](samples/Ch07/Trails), benne: [`TrailService.cs`](samples/Ch07/Trails/TrailService.cs), [`TrailsPage.xaml.cs`](samples/Ch07/Trails/TrailsPage.xaml.cs), [`AddTrailPage.xaml.cs`, 14–75. sor](samples/Ch07/Trails/AddTrailPage.xaml.cs#L14-L75).
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -5181,7 +5329,7 @@ private async void OnSendClicked(object? sender, EventArgs e)
 
 **Képernyőkép:** a túrák listája, egy sikeres felvétel, és a szerver hibaüzenetei.
 
-<p class="figure"><img class="shot" src="img/shot_trails.png" alt="Túrák: lista, felvétel, hibaüzenetek" width="540"></p>
+<p class="figure"><img class="shot" src="img/shot_trails.png" alt="Túrák: lista, felvétel, hibaüzenetek" width="460"></p>
 
 **Továbbfejlesztési lehetőségek:**
 
@@ -5655,6 +5803,8 @@ A fejezet második fele arról szól, amiért a .NET MAUI létezik: **ugyanaz a 
 4. Az `AppShell.xaml.cs` konstruktorában regisztráld a részletek oldal útvonalát. A fájl elejére kell: `using TripPlanner.Pages;`
 5. A projektfájlban add meg az app nevét és azonosítóját (8.1 feladat): `Kirándulástervező`, `hu.vezeteknev.kirandulastervezo`.
 
+**A teljes kód:** [`samples/Ch09/TripPlanner`](samples/Ch09/TripPlanner), benne: [`AppShell.xaml`](samples/Ch09/TripPlanner/AppShell.xaml), [`AppShell.xaml.cs`](samples/Ch09/TripPlanner/AppShell.xaml.cs) (az egész záróprojekt kész állapota).
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -5745,7 +5895,7 @@ A fejezet második fele arról szól, amiért a .NET MAUI létezik: **ugyanaz a 
 >
 > A lánc magától összeáll: a `Shell` létrehozza az oldalt, az oldal konstruktora ViewModelt kér, a ViewModel konstruktora adattárat kér, és a rendszer mindegyiket odaadja. Sehol nem írsz `new` szót. Az ASP.NET Core ugyanezt a rendszert használja: ha a backendben már találkoztál vele, itt ugyanaz.
 
-**Az adatfájl:** a `Resources\Raw` mappába hozz létre egy `destinations.json` fájlt. Tizenkét csúcs van benne; az első kettő:
+**Az adatfájl:** a `Resources\Raw` mappába hozz létre egy [`destinations.json`](data/destinations.json) fájlt. Tizenkét csúcs van benne; az első kettő:
 
 ```json
 [
@@ -5758,9 +5908,11 @@ A fejezet második fele arról szól, amiért a .NET MAUI létezik: **ugyanaz a 
 ]
 ```
 
-A teljes fájl a jegyzet [kiadási oldaláról](https://github.com/JuhaszZoltan/DotNetMaui2026/releases/latest) letölthető zip fájl `data` mappájában van, de a saját környéked csúcsaival bővítheted. A koordináták közelítők.
+A teljes fájl a fenti hivatkozáson, illetve a [kiadási oldalról](https://github.com/JuhaszZoltan/DotNetMaui2026/releases/latest) letölthető `DotNetMauiFiles…` zip fájl `data` mappájában van. A saját környéked csúcsaival bővítheted. A koordináták közelítők.
 
 **Felület:** a `DestinationsPage.xaml` kereső és lista. Egy úti cél egy lekerekített keretű kártya (`Border`, 3.1 feladat). A gyökérelemben az `x:DataType` megadja, melyik ViewModel tulajdonságaira hivatkoznak a kötések (5.2 feladat); egyik vezérlőnek sincs neve, mert a kód nem hivatkozik rájuk. A `Grid` első sorai és a kis felirat egyelőre egyszerűbbek lehetnek: a `Padding` legyen `12`, a felirat szövege *Koppints egy úti célra!*. A 9.5 feladatban kapják meg a végső alakjukat.
+
+Az oldal eleje:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -5785,7 +5937,11 @@ A teljes fájl a jegyzet [kiadási oldaláról](https://github.com/JuhaszZoltan/
                                  WinUI='Kattints egy úti célra!'}"
                FontSize="12"
                TextColor="Gray" />
+```
 
+A lista és a kártya sablonja:
+
+```xml
         <CollectionView Grid.Row="2"
                         ItemsSource="{Binding Destinations}"
                         SelectionMode="Single">
@@ -5807,7 +5963,11 @@ A teljes fájl a jegyzet [kiadási oldaláról](https://github.com/JuhaszZoltan/
 
                 </DataTemplate>
             </CollectionView.ItemTemplate>
+```
 
+A vége az üres lista szövege:
+
+```xml
             <CollectionView.EmptyView>
                 <Label Text="Nincs találat."
                        Padding="16"
@@ -5957,6 +6117,8 @@ builder.Services.AddTransient<TripsPage>();
 ```
 
 > **Figyelem:** ha egy ViewModel vagy egy szolgáltatás **nincs regisztrálva**, az app az oldal megnyitásakor leáll. A hibaüzenet megmondja, mi hiányzik: *Unable to resolve service for type 'TripPlanner.ViewModels.DestinationDetailsViewModel' while attempting to activate 'TripPlanner.Pages.DestinationDetailsPage'*. Új ViewModel vagy szolgáltatás felvételekor az első dolgod a regisztráció legyen. (Az oldalt a `Shell` regisztráció nélkül is létre tudja hozni, de a szokás az, hogy az is szerepel a listában: így egy helyen látszik, miből áll az app.)
+
+**A teljes kód:** [`samples/Ch09/TripPlanner`](samples/Ch09/TripPlanner), benne: [`DestinationsPage.xaml`](samples/Ch09/TripPlanner/Pages/DestinationsPage.xaml), [`DestinationsViewModel.cs`](samples/Ch09/TripPlanner/ViewModels/DestinationsViewModel.cs), [`MauiProgram.cs`, 21–34. sor](samples/Ch09/TripPlanner/MauiProgram.cs#L21-L34) (a záróprojekt kész állapota).
 
 **Ellenőrizd:**
 
@@ -6110,7 +6272,16 @@ public class ForecastDay
 }
 ```
 
-3. A `Services\WeatherService.cs` lekéri az előrejelzést, és rögtön napok listájává alakítja. Az időjárás-kód leírását adó `Describe()` metódus a 7.2 feladat `switch` kifejezése. Ez is közönséges osztály, a `HttpClient` az adattagja:
+3. A `Services\WeatherService.cs` lekéri az előrejelzést, és rögtön napok listájává alakítja. Az időjárás-kód leírását adó `Describe()` metódus a 7.2 feladat `switch` kifejezése. Ez is közönséges osztály, a `HttpClient` az adattagja, tíz másodperces időkorláttal (7.4 feladat):
+
+```csharp
+HttpClient client = new()
+{
+    Timeout = TimeSpan.FromSeconds(10),
+};
+```
+
+   A lekérdezés:
 
 ```csharp
 public async Task<List<ForecastDay>> GetForecastAsync(Destination destination)
@@ -6249,6 +6420,8 @@ public partial class DestinationDetailsPage : ContentPage
 
 8. Regisztráld a `MauiProgram.cs` fájlban a `WeatherService`, a `TripStore` és a `DestinationDetailsViewModel` osztályt és a `DestinationDetailsPage` oldalt.
 
+**A teljes kód:** [`samples/Ch09/TripPlanner`](samples/Ch09/TripPlanner), benne: [`DestinationDetailsPage.xaml`](samples/Ch09/TripPlanner/Pages/DestinationDetailsPage.xaml), [`DestinationDetailsViewModel.cs`](samples/Ch09/TripPlanner/ViewModels/DestinationDetailsViewModel.cs), [`WeatherService.cs`, 15–49. sor](samples/Ch09/TripPlanner/Services/WeatherService.cs#L15-L49) (a záróprojekt kész állapota).
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -6293,7 +6466,16 @@ public class Trip
 }
 ```
 
-2. A `Services\TripStore.cs` a tervek közös tára. Az eleje a 6.2 feladat mintáját követi, de nem `static`: `ObservableCollection<Trip>` típusú `Trips` tulajdonság, a fájl útvonala (`trips.json` az app saját mappájában), és egy `loaded` nevű logikai adattag. Mivel `AddSingleton` sorral regisztrálod, az egész appban egyetlen példánya lesz, tehát a két oldal ugyanazt a gyűjteményt látja. A betöltés a teljes listát egyetlen JSON-fájlból olvassa:
+2. A `Services\TripStore.cs` a tervek közös tára. Az eleje a 6.2 feladat mintáját követi, de nem `static`. Mivel `AddSingleton` sorral regisztrálod, az egész appban egyetlen példánya lesz, tehát a két oldal ugyanazt a gyűjteményt látja.
+
+```csharp
+public ObservableCollection<Trip> Trips { get; } = new();
+
+string filePath = Path.Combine(FileSystem.AppDataDirectory, "trips.json");
+bool loaded = false;
+```
+
+   A betöltés a teljes listát egyetlen JSON-fájlból olvassa. A `loaded` jegyzi meg, hogy ez már megtörtént: az üres lista ezt nem árulná el, hiszen lehet, hogy nincs is terv.
 
 ```csharp
 public void Load()
@@ -6395,7 +6577,9 @@ private async Task PlanAsync()
 
 > **Melyik tulajdonság kap `[ObservableProperty]` attribútumot?** Az, amelyet a **ViewModel maga** változtat meg, miután a felület már megjelent: ilyenkor értesítés nélkül a felület nem tudná meg a változást. A `Date` és a `Note` értékét csak a felhasználó írja a felületen keresztül, a ViewModel csak kiolvassa: ezekhez elég a közönséges tulajdonság.
 
-5. A `TripsPage.xaml` lista saját sablonnal, alul összegzéssel, a címsorban *Törlés* gombbal. A `ToolbarItem` elemnek is van `Command` tulajdonsága:
+5. A `TripsPage.xaml` lista saját sablonnal, alul összegzéssel, a címsorban *Törlés* gombbal. A `ToolbarItem` elemnek is van `Command` tulajdonsága.
+
+   Az oldal eleje a gyökérelem, a *Törlés* gomb és a kétsoros rács:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -6415,7 +6599,11 @@ private async Task PlanAsync()
     <Grid Padding="12"
           RowDefinitions="*,Auto"
           RowSpacing="8">
+```
 
+   A rács első sorában a lista. Egy terv három egymás alatti felirat:
+
+```xml
         <CollectionView Grid.Row="0"
                         ItemsSource="{Binding Trips}"
                         SelectionMode="Single"
@@ -6433,7 +6621,11 @@ private async Task PlanAsync()
                     </VerticalStackLayout>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
+```
 
+   Végül az üres lista szövege, és a rács második sorában az összegzés:
+
+```xml
             <CollectionView.EmptyView>
                 <Label Text="Még nincs terved. Válassz úti célt az első fülön!"
                        Padding="16"
@@ -6546,6 +6738,8 @@ public partial class TripsPage : ContentPage
 ```
 
 9. Regisztráld a `MauiProgram.cs` fájlban a hiányzó sorokat: `TripsViewModel`, `TripsPage`. Most már a 9.2 feladat teljes listája áll a fájlban.
+
+**A teljes kód:** [`samples/Ch09/TripPlanner`](samples/Ch09/TripPlanner), benne: [`TripStore.cs`](samples/Ch09/TripPlanner/Services/TripStore.cs), [`TripsViewModel.cs`](samples/Ch09/TripPlanner/ViewModels/TripsViewModel.cs), [`TripsPage.xaml`](samples/Ch09/TripPlanner/Pages/TripsPage.xaml).
 
 **Ellenőrizd:**
 
@@ -6684,6 +6878,8 @@ private void OnPageSizeChanged(object? sender, EventArgs e)
 ```
 
 5. A részletek oldal széles ablakban szétfolyna. A tartalmat tartó `VerticalStackLayout` kapjon legnagyobb szélességet: `MaximumWidthRequest="640"`.
+
+**A teljes kód:** [`samples/Ch09/TripPlanner`](samples/Ch09/TripPlanner), benne: [`App.xaml.cs`](samples/Ch09/TripPlanner/App.xaml.cs), [`DestinationsPage.xaml`](samples/Ch09/TripPlanner/Pages/DestinationsPage.xaml), [`DestinationsPage.xaml.cs`, 25–39. sor](samples/Ch09/TripPlanner/Pages/DestinationsPage.xaml.cs#L25-L39).
 
 **Ellenőrizd:**
 
